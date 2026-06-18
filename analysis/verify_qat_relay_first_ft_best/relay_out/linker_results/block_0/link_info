@@ -1,0 +1,5 @@
+nnp_main_hex_len: 234
+model_hex_len: 3640
+middle_buf_size: 14745600
+model_param_size: 626704
+nnp_cyc_cnt_buf_size: 396

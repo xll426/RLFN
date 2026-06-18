@@ -1,0 +1,2 @@
+image,hr_image,psnr_y,lr_h,lr_w,sr_h,sr_w,hr_h,hr_w,tiles
+0801x4.png,0801.png,27.735458966836063,339,510,1356,2040,1356,2040,9

@@ -1,0 +1,570 @@
+v0.0.1
+def @main(%input: Tensor[(1, 1, 160, 240), uint8]) -> Tensor[(1, 1, 640, 960), uint8] {
+  %0 = nn.contrib_conv2d_winograd1d_without_weight_transform(%input, meta[relay.Constant][0] /* ty=Tensor[(48, 1, 3, 4), int8] */ /* ty=Tensor[(48, 1, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %1 = nn.bias_add(%0, meta[relay.Constant][1] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %2 = multiply(%1, meta[relay.Constant][2] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %3 = round_right_shift(%2, meta[relay.Constant][3] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %4 = clip(%3, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %5 = nn.contrib_conv2d_winograd1d_without_weight_transform(%4, meta[relay.Constant][4] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %6 = nn.bias_add(%5, meta[relay.Constant][5] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %7 = multiply(%6, meta[relay.Constant][6] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %8 = round_right_shift(%7, meta[relay.Constant][7] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %9 = clip(%8, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %10 = nn.leaky_relu(%9, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %11 = nn.relu_right_shift(%10, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %12 = clip(%11, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %13 = nn.contrib_conv2d_winograd1d_without_weight_transform(%12, meta[relay.Constant][8] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %14 = nn.bias_add(%13, meta[relay.Constant][9] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %15 = multiply(%14, meta[relay.Constant][10] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %16 = round_right_shift(%15, meta[relay.Constant][11] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %17 = clip(%16, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %18 = nn.leaky_relu(%17, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %19 = nn.relu_right_shift(%18, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %20 = clip(%19, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %21 = nn.contrib_conv2d_winograd1d_without_weight_transform(%20, meta[relay.Constant][12] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %22 = nn.bias_add(%21, meta[relay.Constant][13] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %23 = multiply(%22, meta[relay.Constant][14] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %24 = round_right_shift(%23, meta[relay.Constant][15] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %25 = clip(%24, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %26 = nn.leaky_relu(%25, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %27 = nn.relu_right_shift(%26, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %28 = clip(%27, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %29 = multiply(%28, meta[relay.Constant][16] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %30 = round_right_shift(%29, meta[relay.Constant][17] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %31 = clip(%30, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %32 = multiply(%4, meta[relay.Constant][18] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %33 = round_right_shift(%32, meta[relay.Constant][19] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %34 = clip(%33, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %35 = add(%31, %34, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %36 = multiply(%35, meta[relay.Constant][20] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %37 = round_right_shift(%36, meta[relay.Constant][21] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %38 = clip(%37, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %39 = nn.conv2d(%38, meta[relay.Constant][22] /* ty=Tensor[(48, 48, 1, 1), int8] */ /* ty=Tensor[(48, 48, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %40 = nn.bias_add(%39, meta[relay.Constant][23] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %41 = multiply(%40, meta[relay.Constant][24] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %42 = round_right_shift(%41, meta[relay.Constant][25] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %43 = clip(%42, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %44 = cast(%43, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %45 = multiply(%44, meta[relay.Constant][26] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %46 = nn.conv2d(%43, meta[relay.Constant][27] /* ty=Tensor[(16, 48, 1, 1), int8] */ /* ty=Tensor[(16, 48, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %47 = nn.bias_add(%46, meta[relay.Constant][28] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %48 = multiply(%47, meta[relay.Constant][29] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %49 = round_right_shift(%48, meta[relay.Constant][30] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %50 = clip(%49, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %51 = nn.conv2d(%50, meta[relay.Constant][31] /* ty=Tensor[(16, 16, 3, 3), int8] */ /* ty=Tensor[(16, 16, 3, 3), int8] */, strides=[2, 2], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %52 = nn.bias_add(%51, meta[relay.Constant][32] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %53 = multiply(%52, meta[relay.Constant][33] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %54 = round_right_shift(%53, meta[relay.Constant][34] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %55 = clip(%54, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 79, 119), int8] */
+  %56 = nn.max_pool2d(%55, pool_size=[7, 7], strides=[3, 3], padding=[0, 0, 0, 0], max_index_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %57 = multiply(%56, meta[relay.Constant][35] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %58 = round_right_shift(%57, meta[relay.Constant][36] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %59 = clip(%58, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %60 = nn.contrib_conv2d_winograd1d_without_weight_transform(%59, meta[relay.Constant][37] /* ty=Tensor[(16, 16, 3, 4), int8] */ /* ty=Tensor[(16, 16, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %61 = nn.bias_add(%60, meta[relay.Constant][38] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %62 = multiply(%61, meta[relay.Constant][39] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %63 = round_right_shift(%62, meta[relay.Constant][40] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %64 = clip(%63, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %65 = image.resize2d(%64, size=[160, 240], rounding_method="floor", cubic_alpha=-0.75) /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %66 = multiply(%65, meta[relay.Constant][41] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %67 = round_right_shift(%66, meta[relay.Constant][42] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %68 = clip(%67, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %69 = nn.conv2d(%50, meta[relay.Constant][43] /* ty=Tensor[(16, 16, 1, 1), int8] */ /* ty=Tensor[(16, 16, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %70 = nn.bias_add(%69, meta[relay.Constant][44] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %71 = multiply(%70, meta[relay.Constant][45] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %72 = round_right_shift(%71, meta[relay.Constant][46] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %73 = clip(%72, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %74 = multiply(%73, meta[relay.Constant][47] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %75 = round_right_shift(%74, meta[relay.Constant][48] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %76 = clip(%75, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %77 = add(%68, %76, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %78 = multiply(%77, meta[relay.Constant][49] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %79 = round_right_shift(%78, meta[relay.Constant][50] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %80 = clip(%79, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %81 = nn.conv2d(%80, meta[relay.Constant][51] /* ty=Tensor[(48, 16, 1, 1), int8] */ /* ty=Tensor[(48, 16, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %82 = nn.bias_add(%81, meta[relay.Constant][52] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %83 = multiply(%82, meta[relay.Constant][53] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %84 = round_right_shift(%83, meta[relay.Constant][54] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %85 = clip(%84, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %86 = cast(%85, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %87 = multiply(%86, meta[relay.Constant][55] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %88 = sigmoid(%87) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %89 = multiply(%45, %88) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %90 = multiply(%89, meta[relay.Constant][56] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %91 = round(%90) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %92 = clip(%91, a_min=-128, a_max=127) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %93 = cast(%92, dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %94 = nn.contrib_conv2d_winograd1d_without_weight_transform(%93, meta[relay.Constant][57] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %95 = nn.bias_add(%94, meta[relay.Constant][58] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %96 = multiply(%95, meta[relay.Constant][59] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %97 = round_right_shift(%96, meta[relay.Constant][60] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %98 = clip(%97, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %99 = nn.leaky_relu(%98, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %100 = nn.relu_right_shift(%99, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %101 = clip(%100, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %102 = nn.contrib_conv2d_winograd1d_without_weight_transform(%101, meta[relay.Constant][61] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %103 = nn.bias_add(%102, meta[relay.Constant][62] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %104 = multiply(%103, meta[relay.Constant][63] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %105 = round_right_shift(%104, meta[relay.Constant][64] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %106 = clip(%105, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %107 = nn.leaky_relu(%106, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %108 = nn.relu_right_shift(%107, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %109 = clip(%108, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %110 = nn.contrib_conv2d_winograd1d_without_weight_transform(%109, meta[relay.Constant][65] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %111 = nn.bias_add(%110, meta[relay.Constant][66] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %112 = multiply(%111, meta[relay.Constant][67] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %113 = round_right_shift(%112, meta[relay.Constant][68] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %114 = clip(%113, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %115 = nn.leaky_relu(%114, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %116 = nn.relu_right_shift(%115, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %117 = clip(%116, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %118 = multiply(%117, meta[relay.Constant][69] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %119 = round_right_shift(%118, meta[relay.Constant][70] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %120 = clip(%119, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %121 = multiply(%93, meta[relay.Constant][71] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %122 = round_right_shift(%121, meta[relay.Constant][72] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %123 = clip(%122, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %124 = add(%120, %123, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %125 = multiply(%124, meta[relay.Constant][73] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %126 = round_right_shift(%125, meta[relay.Constant][74] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %127 = clip(%126, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %128 = nn.conv2d(%127, meta[relay.Constant][75] /* ty=Tensor[(48, 48, 1, 1), int8] */ /* ty=Tensor[(48, 48, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %129 = nn.bias_add(%128, meta[relay.Constant][76] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %130 = multiply(%129, meta[relay.Constant][77] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %131 = round_right_shift(%130, meta[relay.Constant][78] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %132 = clip(%131, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %133 = cast(%132, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %134 = multiply(%133, meta[relay.Constant][79] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %135 = nn.conv2d(%132, meta[relay.Constant][80] /* ty=Tensor[(16, 48, 1, 1), int8] */ /* ty=Tensor[(16, 48, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %136 = nn.bias_add(%135, meta[relay.Constant][81] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %137 = multiply(%136, meta[relay.Constant][82] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %138 = round_right_shift(%137, meta[relay.Constant][83] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %139 = clip(%138, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %140 = nn.conv2d(%139, meta[relay.Constant][84] /* ty=Tensor[(16, 16, 3, 3), int8] */ /* ty=Tensor[(16, 16, 3, 3), int8] */, strides=[2, 2], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %141 = nn.bias_add(%140, meta[relay.Constant][85] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %142 = multiply(%141, meta[relay.Constant][86] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %143 = round_right_shift(%142, meta[relay.Constant][87] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %144 = clip(%143, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 79, 119), int8] */
+  %145 = nn.max_pool2d(%144, pool_size=[7, 7], strides=[3, 3], padding=[0, 0, 0, 0], max_index_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %146 = multiply(%145, meta[relay.Constant][88] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %147 = round_right_shift(%146, meta[relay.Constant][89] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %148 = clip(%147, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %149 = nn.contrib_conv2d_winograd1d_without_weight_transform(%148, meta[relay.Constant][90] /* ty=Tensor[(16, 16, 3, 4), int8] */ /* ty=Tensor[(16, 16, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %150 = nn.bias_add(%149, meta[relay.Constant][91] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %151 = multiply(%150, meta[relay.Constant][92] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %152 = round_right_shift(%151, meta[relay.Constant][93] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %153 = clip(%152, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %154 = image.resize2d(%153, size=[160, 240], rounding_method="floor", cubic_alpha=-0.75) /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %155 = multiply(%154, meta[relay.Constant][94] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %156 = round_right_shift(%155, meta[relay.Constant][95] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %157 = clip(%156, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %158 = nn.conv2d(%139, meta[relay.Constant][96] /* ty=Tensor[(16, 16, 1, 1), int8] */ /* ty=Tensor[(16, 16, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %159 = nn.bias_add(%158, meta[relay.Constant][97] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %160 = multiply(%159, meta[relay.Constant][98] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %161 = round_right_shift(%160, meta[relay.Constant][99] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %162 = clip(%161, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %163 = multiply(%162, meta[relay.Constant][100] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %164 = round_right_shift(%163, meta[relay.Constant][101] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %165 = clip(%164, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %166 = add(%157, %165, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %167 = multiply(%166, meta[relay.Constant][102] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %168 = round_right_shift(%167, meta[relay.Constant][103] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %169 = clip(%168, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %170 = nn.conv2d(%169, meta[relay.Constant][104] /* ty=Tensor[(48, 16, 1, 1), int8] */ /* ty=Tensor[(48, 16, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %171 = nn.bias_add(%170, meta[relay.Constant][105] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %172 = multiply(%171, meta[relay.Constant][106] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %173 = round_right_shift(%172, meta[relay.Constant][107] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %174 = clip(%173, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %175 = cast(%174, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %176 = multiply(%175, meta[relay.Constant][108] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %177 = sigmoid(%176) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %178 = multiply(%134, %177) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %179 = multiply(%178, meta[relay.Constant][109] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %180 = round(%179) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %181 = clip(%180, a_min=-128, a_max=127) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %182 = cast(%181, dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %183 = nn.contrib_conv2d_winograd1d_without_weight_transform(%182, meta[relay.Constant][110] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %184 = nn.bias_add(%183, meta[relay.Constant][111] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %185 = multiply(%184, meta[relay.Constant][112] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %186 = round_right_shift(%185, meta[relay.Constant][113] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %187 = clip(%186, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %188 = nn.leaky_relu(%187, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %189 = nn.relu_right_shift(%188, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %190 = clip(%189, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %191 = nn.contrib_conv2d_winograd1d_without_weight_transform(%190, meta[relay.Constant][114] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %192 = nn.bias_add(%191, meta[relay.Constant][115] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %193 = multiply(%192, meta[relay.Constant][116] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %194 = round_right_shift(%193, meta[relay.Constant][117] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %195 = clip(%194, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %196 = nn.leaky_relu(%195, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %197 = nn.relu_right_shift(%196, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %198 = clip(%197, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %199 = nn.contrib_conv2d_winograd1d_without_weight_transform(%198, meta[relay.Constant][118] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %200 = nn.bias_add(%199, meta[relay.Constant][119] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %201 = multiply(%200, meta[relay.Constant][120] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %202 = round_right_shift(%201, meta[relay.Constant][121] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %203 = clip(%202, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %204 = nn.leaky_relu(%203, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %205 = nn.relu_right_shift(%204, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %206 = clip(%205, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %207 = multiply(%206, meta[relay.Constant][122] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %208 = round_right_shift(%207, meta[relay.Constant][123] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %209 = clip(%208, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %210 = multiply(%182, meta[relay.Constant][124] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %211 = round_right_shift(%210, meta[relay.Constant][125] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %212 = clip(%211, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %213 = add(%209, %212, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %214 = multiply(%213, meta[relay.Constant][126] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %215 = round_right_shift(%214, meta[relay.Constant][127] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %216 = clip(%215, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %217 = nn.conv2d(%216, meta[relay.Constant][128] /* ty=Tensor[(48, 48, 1, 1), int8] */ /* ty=Tensor[(48, 48, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %218 = nn.bias_add(%217, meta[relay.Constant][129] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %219 = multiply(%218, meta[relay.Constant][130] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %220 = round_right_shift(%219, meta[relay.Constant][131] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %221 = clip(%220, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %222 = cast(%221, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %223 = multiply(%222, meta[relay.Constant][132] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %224 = nn.conv2d(%221, meta[relay.Constant][133] /* ty=Tensor[(16, 48, 1, 1), int8] */ /* ty=Tensor[(16, 48, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %225 = nn.bias_add(%224, meta[relay.Constant][134] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %226 = multiply(%225, meta[relay.Constant][135] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %227 = round_right_shift(%226, meta[relay.Constant][136] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %228 = clip(%227, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %229 = nn.conv2d(%228, meta[relay.Constant][137] /* ty=Tensor[(16, 16, 3, 3), int8] */ /* ty=Tensor[(16, 16, 3, 3), int8] */, strides=[2, 2], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %230 = nn.bias_add(%229, meta[relay.Constant][138] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %231 = multiply(%230, meta[relay.Constant][139] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %232 = round_right_shift(%231, meta[relay.Constant][140] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %233 = clip(%232, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 79, 119), int8] */
+  %234 = nn.max_pool2d(%233, pool_size=[7, 7], strides=[3, 3], padding=[0, 0, 0, 0], max_index_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %235 = multiply(%234, meta[relay.Constant][141] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %236 = round_right_shift(%235, meta[relay.Constant][142] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %237 = clip(%236, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %238 = nn.contrib_conv2d_winograd1d_without_weight_transform(%237, meta[relay.Constant][143] /* ty=Tensor[(16, 16, 3, 4), int8] */ /* ty=Tensor[(16, 16, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %239 = nn.bias_add(%238, meta[relay.Constant][144] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %240 = multiply(%239, meta[relay.Constant][145] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %241 = round_right_shift(%240, meta[relay.Constant][146] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %242 = clip(%241, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %243 = image.resize2d(%242, size=[160, 240], rounding_method="floor", cubic_alpha=-0.75) /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %244 = multiply(%243, meta[relay.Constant][147] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %245 = round_right_shift(%244, meta[relay.Constant][148] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %246 = clip(%245, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %247 = nn.conv2d(%228, meta[relay.Constant][149] /* ty=Tensor[(16, 16, 1, 1), int8] */ /* ty=Tensor[(16, 16, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %248 = nn.bias_add(%247, meta[relay.Constant][150] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %249 = multiply(%248, meta[relay.Constant][151] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %250 = round_right_shift(%249, meta[relay.Constant][152] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %251 = clip(%250, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %252 = multiply(%251, meta[relay.Constant][153] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %253 = round_right_shift(%252, meta[relay.Constant][154] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %254 = clip(%253, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %255 = add(%246, %254, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %256 = multiply(%255, meta[relay.Constant][155] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %257 = round_right_shift(%256, meta[relay.Constant][156] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %258 = clip(%257, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %259 = nn.conv2d(%258, meta[relay.Constant][157] /* ty=Tensor[(48, 16, 1, 1), int8] */ /* ty=Tensor[(48, 16, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %260 = nn.bias_add(%259, meta[relay.Constant][158] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %261 = multiply(%260, meta[relay.Constant][159] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %262 = round_right_shift(%261, meta[relay.Constant][160] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %263 = clip(%262, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %264 = cast(%263, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %265 = multiply(%264, meta[relay.Constant][161] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %266 = sigmoid(%265) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %267 = multiply(%223, %266) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %268 = multiply(%267, meta[relay.Constant][162] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %269 = round(%268) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %270 = clip(%269, a_min=-128, a_max=127) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %271 = cast(%270, dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %272 = nn.contrib_conv2d_winograd1d_without_weight_transform(%271, meta[relay.Constant][163] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %273 = nn.bias_add(%272, meta[relay.Constant][164] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %274 = multiply(%273, meta[relay.Constant][165] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %275 = round_right_shift(%274, meta[relay.Constant][166] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %276 = clip(%275, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %277 = nn.leaky_relu(%276, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %278 = nn.relu_right_shift(%277, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %279 = clip(%278, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %280 = nn.contrib_conv2d_winograd1d_without_weight_transform(%279, meta[relay.Constant][167] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %281 = nn.bias_add(%280, meta[relay.Constant][168] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %282 = multiply(%281, meta[relay.Constant][169] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %283 = round_right_shift(%282, meta[relay.Constant][170] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %284 = clip(%283, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %285 = nn.leaky_relu(%284, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %286 = nn.relu_right_shift(%285, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %287 = clip(%286, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %288 = nn.contrib_conv2d_winograd1d_without_weight_transform(%287, meta[relay.Constant][171] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %289 = nn.bias_add(%288, meta[relay.Constant][172] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %290 = multiply(%289, meta[relay.Constant][173] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %291 = round_right_shift(%290, meta[relay.Constant][174] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %292 = clip(%291, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %293 = nn.leaky_relu(%292, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %294 = nn.relu_right_shift(%293, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %295 = clip(%294, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %296 = multiply(%295, meta[relay.Constant][175] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %297 = round_right_shift(%296, meta[relay.Constant][176] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %298 = clip(%297, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %299 = multiply(%271, meta[relay.Constant][177] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %300 = round_right_shift(%299, meta[relay.Constant][178] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %301 = clip(%300, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %302 = add(%298, %301, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %303 = multiply(%302, meta[relay.Constant][179] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %304 = round_right_shift(%303, meta[relay.Constant][180] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %305 = clip(%304, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %306 = nn.conv2d(%305, meta[relay.Constant][181] /* ty=Tensor[(48, 48, 1, 1), int8] */ /* ty=Tensor[(48, 48, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %307 = nn.bias_add(%306, meta[relay.Constant][182] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %308 = multiply(%307, meta[relay.Constant][183] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %309 = round_right_shift(%308, meta[relay.Constant][184] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %310 = clip(%309, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %311 = cast(%310, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %312 = multiply(%311, meta[relay.Constant][185] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %313 = nn.conv2d(%310, meta[relay.Constant][186] /* ty=Tensor[(16, 48, 1, 1), int8] */ /* ty=Tensor[(16, 48, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %314 = nn.bias_add(%313, meta[relay.Constant][187] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %315 = multiply(%314, meta[relay.Constant][188] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %316 = round_right_shift(%315, meta[relay.Constant][189] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %317 = clip(%316, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %318 = nn.conv2d(%317, meta[relay.Constant][190] /* ty=Tensor[(16, 16, 3, 3), int8] */ /* ty=Tensor[(16, 16, 3, 3), int8] */, strides=[2, 2], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %319 = nn.bias_add(%318, meta[relay.Constant][191] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %320 = multiply(%319, meta[relay.Constant][192] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %321 = round_right_shift(%320, meta[relay.Constant][193] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %322 = clip(%321, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 79, 119), int8] */
+  %323 = nn.max_pool2d(%322, pool_size=[7, 7], strides=[3, 3], padding=[0, 0, 0, 0], max_index_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %324 = multiply(%323, meta[relay.Constant][194] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %325 = round_right_shift(%324, meta[relay.Constant][195] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %326 = clip(%325, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %327 = nn.contrib_conv2d_winograd1d_without_weight_transform(%326, meta[relay.Constant][196] /* ty=Tensor[(16, 16, 3, 4), int8] */ /* ty=Tensor[(16, 16, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %328 = nn.bias_add(%327, meta[relay.Constant][197] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %329 = multiply(%328, meta[relay.Constant][198] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %330 = round_right_shift(%329, meta[relay.Constant][199] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %331 = clip(%330, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %332 = image.resize2d(%331, size=[160, 240], rounding_method="floor", cubic_alpha=-0.75) /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %333 = multiply(%332, meta[relay.Constant][200] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %334 = round_right_shift(%333, meta[relay.Constant][201] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %335 = clip(%334, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %336 = nn.conv2d(%317, meta[relay.Constant][202] /* ty=Tensor[(16, 16, 1, 1), int8] */ /* ty=Tensor[(16, 16, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %337 = nn.bias_add(%336, meta[relay.Constant][203] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %338 = multiply(%337, meta[relay.Constant][204] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %339 = round_right_shift(%338, meta[relay.Constant][205] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %340 = clip(%339, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %341 = multiply(%340, meta[relay.Constant][206] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %342 = round_right_shift(%341, meta[relay.Constant][207] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %343 = clip(%342, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %344 = add(%335, %343, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %345 = multiply(%344, meta[relay.Constant][208] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %346 = round_right_shift(%345, meta[relay.Constant][209] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %347 = clip(%346, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %348 = nn.conv2d(%347, meta[relay.Constant][210] /* ty=Tensor[(48, 16, 1, 1), int8] */ /* ty=Tensor[(48, 16, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %349 = nn.bias_add(%348, meta[relay.Constant][211] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %350 = multiply(%349, meta[relay.Constant][212] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %351 = round_right_shift(%350, meta[relay.Constant][213] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %352 = clip(%351, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %353 = cast(%352, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %354 = multiply(%353, meta[relay.Constant][214] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %355 = sigmoid(%354) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %356 = multiply(%312, %355) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %357 = multiply(%356, meta[relay.Constant][215] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %358 = round(%357) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %359 = clip(%358, a_min=-128, a_max=127) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %360 = cast(%359, dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %361 = nn.contrib_conv2d_winograd1d_without_weight_transform(%360, meta[relay.Constant][216] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %362 = nn.bias_add(%361, meta[relay.Constant][217] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %363 = multiply(%362, meta[relay.Constant][218] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %364 = round_right_shift(%363, meta[relay.Constant][219] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %365 = clip(%364, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %366 = nn.leaky_relu(%365, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %367 = nn.relu_right_shift(%366, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %368 = clip(%367, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %369 = nn.contrib_conv2d_winograd1d_without_weight_transform(%368, meta[relay.Constant][220] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %370 = nn.bias_add(%369, meta[relay.Constant][221] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %371 = multiply(%370, meta[relay.Constant][222] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %372 = round_right_shift(%371, meta[relay.Constant][223] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %373 = clip(%372, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %374 = nn.leaky_relu(%373, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %375 = nn.relu_right_shift(%374, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %376 = clip(%375, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %377 = nn.contrib_conv2d_winograd1d_without_weight_transform(%376, meta[relay.Constant][224] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %378 = nn.bias_add(%377, meta[relay.Constant][225] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %379 = multiply(%378, meta[relay.Constant][226] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %380 = round_right_shift(%379, meta[relay.Constant][227] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %381 = clip(%380, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %382 = nn.leaky_relu(%381, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %383 = nn.relu_right_shift(%382, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %384 = clip(%383, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %385 = multiply(%384, meta[relay.Constant][228] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %386 = round_right_shift(%385, meta[relay.Constant][229] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %387 = clip(%386, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %388 = multiply(%360, meta[relay.Constant][230] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %389 = round_right_shift(%388, meta[relay.Constant][231] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %390 = clip(%389, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %391 = add(%387, %390, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %392 = multiply(%391, meta[relay.Constant][232] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %393 = round_right_shift(%392, meta[relay.Constant][233] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %394 = clip(%393, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %395 = nn.conv2d(%394, meta[relay.Constant][234] /* ty=Tensor[(48, 48, 1, 1), int8] */ /* ty=Tensor[(48, 48, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %396 = nn.bias_add(%395, meta[relay.Constant][235] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %397 = multiply(%396, meta[relay.Constant][236] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %398 = round_right_shift(%397, meta[relay.Constant][237] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %399 = clip(%398, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %400 = cast(%399, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %401 = multiply(%400, meta[relay.Constant][238] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %402 = nn.conv2d(%399, meta[relay.Constant][239] /* ty=Tensor[(16, 48, 1, 1), int8] */ /* ty=Tensor[(16, 48, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %403 = nn.bias_add(%402, meta[relay.Constant][240] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %404 = multiply(%403, meta[relay.Constant][241] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %405 = round_right_shift(%404, meta[relay.Constant][242] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %406 = clip(%405, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %407 = nn.conv2d(%406, meta[relay.Constant][243] /* ty=Tensor[(16, 16, 3, 3), int8] */ /* ty=Tensor[(16, 16, 3, 3), int8] */, strides=[2, 2], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %408 = nn.bias_add(%407, meta[relay.Constant][244] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %409 = multiply(%408, meta[relay.Constant][245] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %410 = round_right_shift(%409, meta[relay.Constant][246] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %411 = clip(%410, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 79, 119), int8] */
+  %412 = nn.max_pool2d(%411, pool_size=[7, 7], strides=[3, 3], padding=[0, 0, 0, 0], max_index_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %413 = multiply(%412, meta[relay.Constant][247] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %414 = round_right_shift(%413, meta[relay.Constant][248] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %415 = clip(%414, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %416 = nn.contrib_conv2d_winograd1d_without_weight_transform(%415, meta[relay.Constant][249] /* ty=Tensor[(16, 16, 3, 4), int8] */ /* ty=Tensor[(16, 16, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %417 = nn.bias_add(%416, meta[relay.Constant][250] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %418 = multiply(%417, meta[relay.Constant][251] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %419 = round_right_shift(%418, meta[relay.Constant][252] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %420 = clip(%419, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %421 = image.resize2d(%420, size=[160, 240], rounding_method="floor", cubic_alpha=-0.75) /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %422 = multiply(%421, meta[relay.Constant][253] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %423 = round_right_shift(%422, meta[relay.Constant][254] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %424 = clip(%423, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %425 = nn.conv2d(%406, meta[relay.Constant][255] /* ty=Tensor[(16, 16, 1, 1), int8] */ /* ty=Tensor[(16, 16, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %426 = nn.bias_add(%425, meta[relay.Constant][256] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %427 = multiply(%426, meta[relay.Constant][257] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %428 = round_right_shift(%427, meta[relay.Constant][258] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %429 = clip(%428, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %430 = multiply(%429, meta[relay.Constant][259] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %431 = round_right_shift(%430, meta[relay.Constant][260] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %432 = clip(%431, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %433 = add(%424, %432, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %434 = multiply(%433, meta[relay.Constant][261] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %435 = round_right_shift(%434, meta[relay.Constant][262] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %436 = clip(%435, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %437 = nn.conv2d(%436, meta[relay.Constant][263] /* ty=Tensor[(48, 16, 1, 1), int8] */ /* ty=Tensor[(48, 16, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %438 = nn.bias_add(%437, meta[relay.Constant][264] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %439 = multiply(%438, meta[relay.Constant][265] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %440 = round_right_shift(%439, meta[relay.Constant][266] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %441 = clip(%440, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %442 = cast(%441, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %443 = multiply(%442, meta[relay.Constant][267] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %444 = sigmoid(%443) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %445 = multiply(%401, %444) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %446 = multiply(%445, meta[relay.Constant][268] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %447 = round(%446) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %448 = clip(%447, a_min=-128, a_max=127) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %449 = cast(%448, dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %450 = nn.contrib_conv2d_winograd1d_without_weight_transform(%449, meta[relay.Constant][269] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %451 = nn.bias_add(%450, meta[relay.Constant][270] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %452 = multiply(%451, meta[relay.Constant][271] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %453 = round_right_shift(%452, meta[relay.Constant][272] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %454 = clip(%453, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %455 = nn.leaky_relu(%454, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %456 = nn.relu_right_shift(%455, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %457 = clip(%456, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %458 = nn.contrib_conv2d_winograd1d_without_weight_transform(%457, meta[relay.Constant][273] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %459 = nn.bias_add(%458, meta[relay.Constant][274] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %460 = multiply(%459, meta[relay.Constant][275] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %461 = round_right_shift(%460, meta[relay.Constant][276] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %462 = clip(%461, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %463 = nn.leaky_relu(%462, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %464 = nn.relu_right_shift(%463, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %465 = clip(%464, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %466 = nn.contrib_conv2d_winograd1d_without_weight_transform(%465, meta[relay.Constant][277] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %467 = nn.bias_add(%466, meta[relay.Constant][278] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %468 = multiply(%467, meta[relay.Constant][279] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %469 = round_right_shift(%468, meta[relay.Constant][280] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %470 = clip(%469, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %471 = nn.leaky_relu(%470, alpha=102, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %472 = nn.relu_right_shift(%471, 11 /* ty=int32 */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %473 = clip(%472, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %474 = multiply(%473, meta[relay.Constant][281] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %475 = round_right_shift(%474, meta[relay.Constant][282] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %476 = clip(%475, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %477 = multiply(%449, meta[relay.Constant][283] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %478 = round_right_shift(%477, meta[relay.Constant][284] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %479 = clip(%478, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %480 = add(%476, %479, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %481 = multiply(%480, meta[relay.Constant][285] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %482 = round_right_shift(%481, meta[relay.Constant][286] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %483 = clip(%482, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %484 = nn.conv2d(%483, meta[relay.Constant][287] /* ty=Tensor[(48, 48, 1, 1), int8] */ /* ty=Tensor[(48, 48, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %485 = nn.bias_add(%484, meta[relay.Constant][288] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %486 = multiply(%485, meta[relay.Constant][289] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %487 = round_right_shift(%486, meta[relay.Constant][290] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %488 = clip(%487, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %489 = cast(%488, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %490 = multiply(%489, meta[relay.Constant][291] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %491 = nn.conv2d(%488, meta[relay.Constant][292] /* ty=Tensor[(16, 48, 1, 1), int8] */ /* ty=Tensor[(16, 48, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %492 = nn.bias_add(%491, meta[relay.Constant][293] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %493 = multiply(%492, meta[relay.Constant][294] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %494 = round_right_shift(%493, meta[relay.Constant][295] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %495 = clip(%494, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %496 = nn.conv2d(%495, meta[relay.Constant][296] /* ty=Tensor[(16, 16, 3, 3), int8] */ /* ty=Tensor[(16, 16, 3, 3), int8] */, strides=[2, 2], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %497 = nn.bias_add(%496, meta[relay.Constant][297] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 79, 119), int32] */
+  %498 = multiply(%497, meta[relay.Constant][298] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %499 = round_right_shift(%498, meta[relay.Constant][299] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 79, 119), int64] */
+  %500 = clip(%499, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 79, 119), int8] */
+  %501 = nn.max_pool2d(%500, pool_size=[7, 7], strides=[3, 3], padding=[0, 0, 0, 0], max_index_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %502 = multiply(%501, meta[relay.Constant][300] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %503 = round_right_shift(%502, meta[relay.Constant][301] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %504 = clip(%503, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %505 = nn.contrib_conv2d_winograd1d_without_weight_transform(%504, meta[relay.Constant][302] /* ty=Tensor[(16, 16, 3, 4), int8] */ /* ty=Tensor[(16, 16, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %506 = nn.bias_add(%505, meta[relay.Constant][303] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 25, 38), int32] */
+  %507 = multiply(%506, meta[relay.Constant][304] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %508 = round_right_shift(%507, meta[relay.Constant][305] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 25, 38), int64] */
+  %509 = clip(%508, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 25, 38), int8] */
+  %510 = image.resize2d(%509, size=[160, 240], rounding_method="floor", cubic_alpha=-0.75) /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %511 = multiply(%510, meta[relay.Constant][306] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %512 = round_right_shift(%511, meta[relay.Constant][307] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %513 = clip(%512, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %514 = nn.conv2d(%495, meta[relay.Constant][308] /* ty=Tensor[(16, 16, 1, 1), int8] */ /* ty=Tensor[(16, 16, 1, 1), int8] */, channels=16, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %515 = nn.bias_add(%514, meta[relay.Constant][309] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %516 = multiply(%515, meta[relay.Constant][310] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %517 = round_right_shift(%516, meta[relay.Constant][311] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %518 = clip(%517, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %519 = multiply(%518, meta[relay.Constant][312] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %520 = round_right_shift(%519, meta[relay.Constant][313] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %521 = clip(%520, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %522 = add(%513, %521, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %523 = multiply(%522, meta[relay.Constant][314] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %524 = round_right_shift(%523, meta[relay.Constant][315] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %525 = clip(%524, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %526 = nn.conv2d(%525, meta[relay.Constant][316] /* ty=Tensor[(48, 16, 1, 1), int8] */ /* ty=Tensor[(48, 16, 1, 1), int8] */, channels=48, kernel_size=[1, 1], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %527 = nn.bias_add(%526, meta[relay.Constant][317] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %528 = multiply(%527, meta[relay.Constant][318] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %529 = round_right_shift(%528, meta[relay.Constant][319] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %530 = clip(%529, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %531 = cast(%530, dtype="float16") /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %532 = multiply(%531, meta[relay.Constant][320] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %533 = sigmoid(%532) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %534 = multiply(%490, %533) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %535 = multiply(%534, meta[relay.Constant][321] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %536 = round(%535) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %537 = clip(%536, a_min=-128, a_max=127) /* ty=Tensor[(1, 48, 160, 240), float16] */
+  %538 = cast(%537, dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %539 = nn.contrib_conv2d_winograd1d_without_weight_transform(%538, meta[relay.Constant][322] /* ty=Tensor[(48, 48, 3, 4), int8] */ /* ty=Tensor[(48, 48, 3, 4), int8] */, padding=[1, 1], channels=48, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %540 = nn.bias_add(%539, meta[relay.Constant][323] /* ty=Tensor[(48,), int32] */ /* ty=Tensor[(48,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %541 = multiply(%540, meta[relay.Constant][324] /* ty=Tensor[(48, 1, 1), int16] */ /* ty=Tensor[(48, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %542 = round_right_shift(%541, meta[relay.Constant][325] /* ty=Tensor[(48, 1, 1), int32] */ /* ty=Tensor[(48, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %543 = clip(%542, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %544 = multiply(%543, meta[relay.Constant][326] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %545 = round_right_shift(%544, meta[relay.Constant][327] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %546 = clip(%545, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %547 = multiply(%4, meta[relay.Constant][328] /* ty=Tensor[(1, 1, 1), int8] */ /* ty=Tensor[(1, 1, 1), int8] */, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %548 = round_right_shift(%547, meta[relay.Constant][329] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int32", mode="round") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %549 = clip(%548, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %550 = add(%546, %549, out_dtype="int32") /* ty=Tensor[(1, 48, 160, 240), int32] */
+  %551 = multiply(%550, meta[relay.Constant][330] /* ty=Tensor[(1, 1, 1), int16] */ /* ty=Tensor[(1, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %552 = round_right_shift(%551, meta[relay.Constant][331] /* ty=Tensor[(1, 1, 1), int32] */ /* ty=Tensor[(1, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 48, 160, 240), int64] */
+  %553 = clip(%552, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 48, 160, 240), int8] */
+  %554 = nn.contrib_conv2d_winograd1d_without_weight_transform(%553, meta[relay.Constant][332] /* ty=Tensor[(16, 48, 3, 4), int8] */ /* ty=Tensor[(16, 48, 3, 4), int8] */, padding=[1, 1], channels=16, kernel_size=[3, 3], out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %555 = nn.bias_add(%554, meta[relay.Constant][333] /* ty=Tensor[(16,), int32] */ /* ty=Tensor[(16,), int32] */, out_dtype="int32") /* ty=Tensor[(1, 16, 160, 240), int32] */
+  %556 = multiply(%555, meta[relay.Constant][334] /* ty=Tensor[(16, 1, 1), int16] */ /* ty=Tensor[(16, 1, 1), int16] */, out_dtype="int64") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %557 = round_right_shift(%556, meta[relay.Constant][335] /* ty=Tensor[(16, 1, 1), int32] */ /* ty=Tensor[(16, 1, 1), int32] */, out_dtype="int64", mode="round") /* ty=Tensor[(1, 16, 160, 240), int64] */
+  %558 = clip(%557, a_min=-128, a_max=127, out_dtype="int8") /* ty=Tensor[(1, 16, 160, 240), int8] */
+  %559 = nn.depth_to_space(%558, block_size=4, mode="CRD") /* ty=Tensor[(1, 1, 640, 960), int8] */
+  %560 = cast(%559, dtype="float16") /* ty=Tensor[(1, 1, 640, 960), float16] */
+  %561 = multiply(%560, meta[relay.Constant][336] /* ty=float16 */ /* ty=float16 */) /* ty=Tensor[(1, 1, 640, 960), float16] */
+  %562 = clip(%561, a_min=0, a_max=255) /* ty=Tensor[(1, 1, 640, 960), float16] */
+  %563 = round(%562) /* ty=Tensor[(1, 1, 640, 960), float16] */
+  cast(%563, dtype="uint8") /* ty=Tensor[(1, 1, 640, 960), uint8] */
+}
+
+// meta data omitted. you can use show_meta_data=True to include meta data

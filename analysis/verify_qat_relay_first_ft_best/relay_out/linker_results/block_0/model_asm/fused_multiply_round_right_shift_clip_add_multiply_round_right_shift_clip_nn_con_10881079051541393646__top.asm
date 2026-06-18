@@ -1,0 +1,4 @@
+LIB_FUSED_MULTIPLY_ROUND_RIGHT_SHIFT_CLIP_ADD_MULTIPLY_ROUND_RIGHT_SHIFT_CLIP_NN_CON_10881079051541393646__TOP_MAIN_LABLE :
+
+#include "nnp3xx_main.h"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_.asm"

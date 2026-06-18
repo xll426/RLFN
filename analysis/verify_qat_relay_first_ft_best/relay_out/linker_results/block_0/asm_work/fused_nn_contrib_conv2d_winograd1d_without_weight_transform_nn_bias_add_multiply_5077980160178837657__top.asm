@@ -1,0 +1,4 @@
+LIB_FUSED_NN_CONTRIB_CONV2D_WINOGRAD1D_WITHOUT_WEIGHT_TRANSFORM_NN_BIAS_ADD_MULTIPLY_5077980160178837657__TOP_MAIN_LABLE :
+
+#include "nnp3xx_main.h"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_.asm"

@@ -1,0 +1,500 @@
+BLOCK0_MAIN_LABEL :
+
+#include "nnp3xx_main.h"
+
+## for pe clock gating
+mov r3.lo 0xffff
+mov r3.hi 0x0
+mov PE_CLK_EN r3
+
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272_
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_
+nop
+nop
+nop
+bl fused_multiply_6
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip
+nop
+nop
+nop
+bl fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1
+nop
+nop
+nop
+bl fused_image_resize2d
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_
+nop
+nop
+nop
+bl fused_lut
+nop
+nop
+nop
+bl fused_multiply
+nop
+nop
+nop
+bl fused_multiply_round_clip_cast_5
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1
+nop
+nop
+nop
+bl fused_multiply_5
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1
+nop
+nop
+nop
+bl fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11
+nop
+nop
+nop
+bl fused_image_resize2d1
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip1
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1
+nop
+nop
+nop
+bl fused_lut1
+nop
+nop
+nop
+bl fused_multiply1
+nop
+nop
+nop
+bl fused_multiply_round_clip_cast_4
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2
+nop
+nop
+nop
+bl fused_multiply_4
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2
+nop
+nop
+nop
+bl fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12
+nop
+nop
+nop
+bl fused_image_resize2d2
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip2
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2
+nop
+nop
+nop
+bl fused_lut2
+nop
+nop
+nop
+bl fused_multiply2
+nop
+nop
+nop
+bl fused_multiply_round_clip_cast_3
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3
+nop
+nop
+nop
+bl fused_multiply_3
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3
+nop
+nop
+nop
+bl fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13
+nop
+nop
+nop
+bl fused_image_resize2d3
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip3
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3
+nop
+nop
+nop
+bl fused_lut3
+nop
+nop
+nop
+bl fused_multiply3
+nop
+nop
+nop
+bl fused_multiply_round_clip_cast_2
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4
+nop
+nop
+nop
+bl fused_multiply_2
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4
+nop
+nop
+nop
+bl fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14
+nop
+nop
+nop
+bl fused_image_resize2d4
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip4
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4
+nop
+nop
+nop
+bl fused_lut4
+nop
+nop
+nop
+bl fused_multiply4
+nop
+nop
+nop
+bl fused_multiply_round_clip_cast_1
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5
+nop
+nop
+nop
+bl fused_multiply_1
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5
+nop
+nop
+nop
+bl fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15
+nop
+nop
+nop
+bl fused_image_resize2d5
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip5
+nop
+nop
+nop
+bl fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5
+nop
+nop
+nop
+bl fused_lut5
+nop
+nop
+nop
+bl fused_multiply5
+nop
+nop
+nop
+bl fused_multiply_round_clip_cast
+nop
+nop
+nop
+bl fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_
+nop
+nop
+nop
+bl fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_
+nop
+nop
+nop
+bl fused_transpose_2
+nop
+nop
+nop
+bl fused_transpose_1
+nop
+nop
+nop
+bl fused_transpose
+nop
+nop
+nop
+bl fused_multiply_clip_round_cast
+nop
+nop
+nop
+
+return
+mov r2 -1
+mov mbox5.s3 r2
+nop
+
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272_.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_.asm"
+#include "fused_multiply_6.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip.asm"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1.asm"
+#include "fused_image_resize2d.asm"
+#include "fused_multiply_round_right_shift_clip.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_.asm"
+#include "fused_lut.asm"
+#include "fused_multiply.asm"
+#include "fused_multiply_round_clip_cast_5.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1.asm"
+#include "fused_multiply_5.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1.asm"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11.asm"
+#include "fused_image_resize2d1.asm"
+#include "fused_multiply_round_right_shift_clip1.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1.asm"
+#include "fused_lut1.asm"
+#include "fused_multiply1.asm"
+#include "fused_multiply_round_clip_cast_4.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2.asm"
+#include "fused_multiply_4.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2.asm"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12.asm"
+#include "fused_image_resize2d2.asm"
+#include "fused_multiply_round_right_shift_clip2.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2.asm"
+#include "fused_lut2.asm"
+#include "fused_multiply2.asm"
+#include "fused_multiply_round_clip_cast_3.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3.asm"
+#include "fused_multiply_3.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3.asm"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13.asm"
+#include "fused_image_resize2d3.asm"
+#include "fused_multiply_round_right_shift_clip3.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3.asm"
+#include "fused_lut3.asm"
+#include "fused_multiply3.asm"
+#include "fused_multiply_round_clip_cast_2.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4.asm"
+#include "fused_multiply_2.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4.asm"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14.asm"
+#include "fused_image_resize2d4.asm"
+#include "fused_multiply_round_right_shift_clip4.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4.asm"
+#include "fused_lut4.asm"
+#include "fused_multiply4.asm"
+#include "fused_multiply_round_clip_cast_1.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5.asm"
+#include "fused_multiply_1.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5.asm"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15.asm"
+#include "fused_image_resize2d5.asm"
+#include "fused_multiply_round_right_shift_clip5.asm"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5.asm"
+#include "fused_lut5.asm"
+#include "fused_multiply5.asm"
+#include "fused_multiply_round_clip_cast.asm"
+#include "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_.asm"
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_.asm"
+#include "fused_transpose_2.asm"
+#include "fused_transpose_1.asm"
+#include "fused_transpose.asm"
+#include "fused_multiply_clip_round_cast.asm"

@@ -1,0 +1,5 @@
+#include "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__top.asm"
+#include "fused_transpose_2_top.asm"
+#include "fused_transpose_1_top.asm"
+#include "fused_transpose_top.asm"
+#include "fused_multiply_clip_round_cast_top.asm"

@@ -1,0 +1,1078 @@
+{
+  "func_info": {
+    "fused_multiply_clip_round_cast": {
+      "ddr_read": 614400,
+      "ddr_write": 614400,
+      "cost": 474722,
+      "op_type": "VU",
+      "op_name": "multiply-T_clip-T_round-cast",
+      "mops": 1228800,
+      "in_shape": [
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 2457600
+    },
+    "fused_reshape": {
+      "ddr_read": 614400,
+      "ddr_write": 614400,
+      "cost": 77654,
+      "op_type": "VU",
+      "op_name": "T_copy",
+      "mops": 0,
+      "in_shape": [
+        [
+          [
+            1,
+            1,
+            160,
+            4,
+            240,
+            4
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            1,
+            640,
+            960
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 0
+    },
+    "fused_transpose": {
+      "cost": -1,
+      "op_type": "VU",
+      "op_name": "transpose",
+      "mops": 0,
+      "in_shape": [
+        [
+          [
+            1,
+            1,
+            160,
+            4,
+            4,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            1,
+            160,
+            4,
+            240,
+            4
+          ]
+        ]
+      ],
+      "ddr_read": 614400,
+      "ddr_write": 614400,
+      "mac": 0
+    },
+    "fused_transpose_1": {
+      "cost": -1,
+      "op_type": "VU",
+      "op_name": "transpose",
+      "mops": 0,
+      "in_shape": [
+        [
+          [
+            1,
+            1,
+            160,
+            240,
+            4,
+            4
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            1,
+            160,
+            4,
+            4,
+            240
+          ]
+        ]
+      ],
+      "ddr_read": 614400,
+      "ddr_write": 614400,
+      "mac": 0
+    },
+    "fused_transpose_2": {
+      "cost": -1,
+      "op_type": "VU",
+      "op_name": "transpose",
+      "mops": 0,
+      "in_shape": [
+        [
+          [
+            1,
+            1,
+            4,
+            4,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            1,
+            160,
+            240,
+            4,
+            4
+          ]
+        ]
+      ],
+      "ddr_read": 614400,
+      "ddr_write": 614400,
+      "mac": 0
+    },
+    "fused_reshape_1": {
+      "ddr_read": 614400,
+      "ddr_write": 614400,
+      "cost": 77654,
+      "op_type": "VU",
+      "op_name": "T_copy",
+      "mops": 0,
+      "in_shape": [
+        [
+          [
+            1,
+            16,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            1,
+            4,
+            4,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 0
+    },
+    "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_": {
+      "ddr_read": 4032768,
+      "ddr_write": 614400,
+      "mac": 444521536,
+      "cost": 1009184,
+      "op_type": "NU"
+    },
+    "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_": {
+      "ddr_read": 2077056,
+      "ddr_write": 1843200,
+      "mac": 1155996736,
+      "cost": 1454080,
+      "op_type": "NU"
+    },
+    "fused_multiply_round_clip_cast": {
+      "ddr_read": 3686400,
+      "ddr_write": 1843200,
+      "cost": 2325576,
+      "op_type": "VU",
+      "op_name": "multiply-T_round-T_clip-cast",
+      "mops": 3686400,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 7372800
+    },
+    "fused_multiply": {
+      "ddr_read": 7372800,
+      "ddr_write": 3686400,
+      "cost": 976960,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ],
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_multiply_1": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 940166,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_": {
+      "ddr_read": 3787008,
+      "ddr_write": 1843200,
+      "mac": 230400000,
+      "cost": 1065984,
+      "op_type": "NU"
+    },
+    "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_": {
+      "ddr_read": 2077056,
+      "ddr_write": 1843200,
+      "mac": 1168899136,
+      "cost": 1454080,
+      "op_type": "NU"
+    },
+    "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_": {
+      "ddr_read": 2076672,
+      "ddr_write": 1843200,
+      "mac": 1152310336,
+      "cost": 1218560,
+      "op_type": "NU"
+    },
+    "fused_multiply_round_clip_cast_1": {
+      "ddr_read": 3686400,
+      "ddr_write": 1843200,
+      "cost": 2325576,
+      "op_type": "VU",
+      "op_name": "multiply-T_round-T_clip-cast",
+      "mops": 3686400,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 7372800
+    },
+    "fused_multiply_2": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 940166,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_multiply_round_clip_cast_2": {
+      "ddr_read": 3686400,
+      "ddr_write": 1843200,
+      "cost": 2325576,
+      "op_type": "VU",
+      "op_name": "multiply-T_round-T_clip-cast",
+      "mops": 3686400,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 7372800
+    },
+    "fused_multiply_3": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 940166,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_multiply_round_clip_cast_3": {
+      "ddr_read": 3686400,
+      "ddr_write": 1843200,
+      "cost": 2325576,
+      "op_type": "VU",
+      "op_name": "multiply-T_round-T_clip-cast",
+      "mops": 3686400,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 7372800
+    },
+    "fused_multiply_4": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 940166,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_multiply_round_clip_cast_4": {
+      "ddr_read": 3686400,
+      "ddr_write": 1843200,
+      "cost": 2325576,
+      "op_type": "VU",
+      "op_name": "multiply-T_round-T_clip-cast",
+      "mops": 3686400,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 7372800
+    },
+    "fused_multiply_5": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 940166,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_multiply_round_clip_cast_5": {
+      "ddr_read": 3686400,
+      "ddr_write": 1843200,
+      "cost": 2325576,
+      "op_type": "VU",
+      "op_name": "multiply-T_round-T_clip-cast",
+      "mops": 3686400,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ],
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 7372800
+    },
+    "fused_multiply_6": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 940166,
+      "op_type": "VU",
+      "op_name": "multiply",
+      "mops": 1843200,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 1843200
+    },
+    "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272_": {
+      "ddr_read": 40548,
+      "ddr_write": 1843200,
+      "mac": 56225632,
+      "cost": 236308,
+      "op_type": "NU"
+    },
+    "fused_lut": {
+      "ddr_read": 1843200,
+      "ddr_write": 3686400,
+      "cost": 1394850,
+      "op_type": "VU",
+      "op_name": "T_luti8",
+      "mops": 0,
+      "in_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ],
+          [
+            256
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            48,
+            160,
+            240
+          ]
+        ]
+      ],
+      "concat_axis": 0,
+      "mac": 0
+    },
+    "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_": {
+      "ddr_read": 1293824,
+      "ddr_write": 1843200,
+      "mac": 114892800,
+      "cost": 544952,
+      "op_type": "NU"
+    },
+    "fused_multiply_round_right_shift_clip": {
+      "ddr_read": 614528,
+      "ddr_write": 614400,
+      "mac": 5529600,
+      "cost": 95296,
+      "op_type": "NU"
+    },
+    "fused_image_resize2d": {
+      "cost": -1,
+      "op_type": "VU",
+      "op_name": "T_resize1",
+      "mops": 14745600,
+      "in_shape": [
+        [
+          [
+            1,
+            16,
+            25,
+            38
+          ]
+        ]
+      ],
+      "out_shape": [
+        [
+          [
+            1,
+            16,
+            160,
+            240
+          ]
+        ]
+      ],
+      "ddr_read": 15200,
+      "ddr_write": 614400,
+      "mac": 44236800
+    },
+    "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1": {
+      "ddr_read": 19744,
+      "ddr_write": 15200,
+      "mac": 3575040,
+      "cost": 6412,
+      "op_type": "NU"
+    },
+    "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip": {
+      "ddr_read": 149280,
+      "ddr_write": 15200,
+      "mac": 2667200,
+      "cost": 25278,
+      "op_type": "NU"
+    },
+    "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip": {
+      "ddr_read": 632320,
+      "ddr_write": 150416,
+      "mac": 44823968,
+      "cost": 104624,
+      "op_type": "NU"
+    },
+    "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1": {
+      "ddr_read": 1844224,
+      "ddr_write": 614400,
+      "mac": 65126400,
+      "cost": 313568,
+      "op_type": "NU"
+    }
+  },
+  "config": {
+    "FUNC_RUN_TIME_MAX": 0
+  }
+}

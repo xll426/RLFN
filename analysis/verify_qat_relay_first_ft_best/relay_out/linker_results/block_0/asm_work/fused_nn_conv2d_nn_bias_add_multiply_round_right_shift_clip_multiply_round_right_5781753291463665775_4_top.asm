@@ -1,0 +1,4 @@
+LIB_FUSED_NN_CONV2D_NN_BIAS_ADD_MULTIPLY_ROUND_RIGHT_SHIFT_CLIP_MULTIPLY_ROUND_RIGHT_5781753291463665775_4_TOP_MAIN_LABLE :
+
+#include "nnp3xx_main.h"
+#include "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4.asm"

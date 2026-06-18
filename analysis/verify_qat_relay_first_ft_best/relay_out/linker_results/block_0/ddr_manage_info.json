@@ -1,0 +1,2259 @@
+{
+    "func_info": {
+        "func_names": [
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272_",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_",
+            "fused_multiply_6",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1",
+            "fused_image_resize2d",
+            "fused_multiply_round_right_shift_clip",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_",
+            "fused_lut",
+            "fused_multiply",
+            "fused_multiply_round_clip_cast_5",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1",
+            "fused_multiply_5",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11",
+            "fused_image_resize2d1",
+            "fused_multiply_round_right_shift_clip1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1",
+            "fused_lut1",
+            "fused_multiply1",
+            "fused_multiply_round_clip_cast_4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2",
+            "fused_multiply_4",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12",
+            "fused_image_resize2d2",
+            "fused_multiply_round_right_shift_clip2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2",
+            "fused_lut2",
+            "fused_multiply2",
+            "fused_multiply_round_clip_cast_3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3",
+            "fused_multiply_3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13",
+            "fused_image_resize2d3",
+            "fused_multiply_round_right_shift_clip3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3",
+            "fused_lut3",
+            "fused_multiply3",
+            "fused_multiply_round_clip_cast_2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4",
+            "fused_multiply_2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14",
+            "fused_image_resize2d4",
+            "fused_multiply_round_right_shift_clip4",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4",
+            "fused_lut4",
+            "fused_multiply4",
+            "fused_multiply_round_clip_cast_1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5",
+            "fused_multiply_1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15",
+            "fused_image_resize2d5",
+            "fused_multiply_round_right_shift_clip5",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5",
+            "fused_lut5",
+            "fused_multiply5",
+            "fused_multiply_round_clip_cast",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_",
+            "fused_reshape_1",
+            "fused_transpose_2",
+            "fused_transpose_1",
+            "fused_transpose",
+            "fused_reshape",
+            "fused_multiply_clip_round_cast"
+        ],
+        "out_func_names": [
+            [
+                "fused_multiply_clip_round_cast",
+                0
+            ]
+        ],
+        "in_func_names": [
+            [
+                "input",
+                0
+            ]
+        ],
+        "eltwise_mul_param_name_list": [],
+        "vu_mul_param_name_list": [
+            "p54",
+            "p105",
+            "p156",
+            "p207",
+            "p258",
+            "p309"
+        ]
+    },
+    "inout_bb_info": {
+        "in_func": [
+            "input_OUT0"
+        ],
+        "in_bb": [
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+        ],
+        "in_bb_in_func_org": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": [
+                "input_OUT0"
+            ]
+        },
+        "in_bb_in_func": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": [
+                "input_OUT0"
+            ]
+        },
+        "in_bb_in_func_cnt": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": [
+                0
+            ]
+        },
+        "in_bb_driver_org": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": [
+                "input_OUT0"
+            ]
+        },
+        "in_bb_driver_org_no_data": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": []
+        },
+        "in_bb_in_tensor_in_func": {
+            "input_OUT0": [
+                "input_OUT0"
+            ]
+        },
+        "out_bb": [
+            "fused_multiply_clip_round_cast_OUT0"
+        ],
+        "out_tensor_bb": [
+            [
+                "fused_multiply_clip_round_cast_OUT0"
+            ]
+        ],
+        "out_bb_index": {
+            "fused_multiply_clip_round_cast_OUT0": [
+                0,
+                0
+            ]
+        },
+        "out_tensor": [
+            "fused_multiply_clip_round_cast_OUT0"
+        ],
+        "model_input_width": [
+            240
+        ],
+        "model_input_height": [
+            160
+        ],
+        "model_input_shape": [
+            [
+                1,
+                1,
+                160,
+                240
+            ]
+        ],
+        "model_input_dtype": [
+            "uint8"
+        ],
+        "model_input_dformat": [
+            3
+        ],
+        "model_output_width": [
+            960
+        ],
+        "model_output_height": [
+            640
+        ],
+        "model_output_shape": [
+            [
+                1,
+                1,
+                640,
+                960
+            ]
+        ],
+        "model_output_dtype": [
+            3
+        ],
+        "model_output_vcut_en": [
+            0
+        ],
+        "model_output_matmul": [
+            0
+        ]
+    },
+    "bb_load_info": {
+        "bb_load": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": [
+                "fused_multiply_6_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": [
+                "fused_image_resize2d_OUT0"
+            ],
+            "fused_image_resize2d_OUT0": [
+                "fused_multiply_round_right_shift_clip_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": [
+                "fused_lut_OUT0"
+            ],
+            "fused_multiply_6_OUT0": [
+                "fused_multiply_OUT0"
+            ],
+            "fused_lut_OUT0": [
+                "fused_multiply_OUT0"
+            ],
+            "fused_multiply_OUT0": [
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": [
+                "fused_multiply_5_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": [
+                "fused_image_resize2d1_OUT0"
+            ],
+            "fused_image_resize2d1_OUT0": [
+                "fused_multiply_round_right_shift_clip1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": [
+                "fused_lut1_OUT0"
+            ],
+            "fused_multiply_5_OUT0": [
+                "fused_multiply1_OUT0"
+            ],
+            "fused_lut1_OUT0": [
+                "fused_multiply1_OUT0"
+            ],
+            "fused_multiply1_OUT0": [
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": [
+                "fused_multiply_4_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": [
+                "fused_image_resize2d2_OUT0"
+            ],
+            "fused_image_resize2d2_OUT0": [
+                "fused_multiply_round_right_shift_clip2_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": [
+                "fused_lut2_OUT0"
+            ],
+            "fused_multiply_4_OUT0": [
+                "fused_multiply2_OUT0"
+            ],
+            "fused_lut2_OUT0": [
+                "fused_multiply2_OUT0"
+            ],
+            "fused_multiply2_OUT0": [
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": [
+                "fused_multiply_3_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": [
+                "fused_image_resize2d3_OUT0"
+            ],
+            "fused_image_resize2d3_OUT0": [
+                "fused_multiply_round_right_shift_clip3_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": [
+                "fused_lut3_OUT0"
+            ],
+            "fused_multiply_3_OUT0": [
+                "fused_multiply3_OUT0"
+            ],
+            "fused_lut3_OUT0": [
+                "fused_multiply3_OUT0"
+            ],
+            "fused_multiply3_OUT0": [
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": [
+                "fused_multiply_2_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": [
+                "fused_image_resize2d4_OUT0"
+            ],
+            "fused_image_resize2d4_OUT0": [
+                "fused_multiply_round_right_shift_clip4_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": [
+                "fused_lut4_OUT0"
+            ],
+            "fused_multiply_2_OUT0": [
+                "fused_multiply4_OUT0"
+            ],
+            "fused_lut4_OUT0": [
+                "fused_multiply4_OUT0"
+            ],
+            "fused_multiply4_OUT0": [
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0",
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": [
+                "fused_multiply_1_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": [
+                "fused_image_resize2d5_OUT0"
+            ],
+            "fused_image_resize2d5_OUT0": [
+                "fused_multiply_round_right_shift_clip5_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": [
+                "fused_lut5_OUT0"
+            ],
+            "fused_multiply_1_OUT0": [
+                "fused_multiply5_OUT0"
+            ],
+            "fused_lut5_OUT0": [
+                "fused_multiply5_OUT0"
+            ],
+            "fused_multiply5_OUT0": [
+                "fused_multiply_round_clip_cast_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": [
+                "fused_transpose_2_OUT0"
+            ],
+            "fused_transpose_2_OUT0": [
+                "fused_transpose_1_OUT0"
+            ],
+            "fused_transpose_1_OUT0": [
+                "fused_transpose_OUT0"
+            ],
+            "fused_transpose_OUT0": [
+                "fused_multiply_clip_round_cast_OUT0"
+            ]
+        },
+        "delete_plan": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": [],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": [],
+            "fused_image_resize2d_OUT0": [],
+            "fused_multiply_round_right_shift_clip_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": [],
+            "fused_multiply_6_OUT0": [],
+            "fused_lut_OUT0": [],
+            "fused_multiply_OUT0": [],
+            "fused_multiply_round_clip_cast_5_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": [],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": [],
+            "fused_image_resize2d1_OUT0": [],
+            "fused_multiply_round_right_shift_clip1_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": [],
+            "fused_multiply_5_OUT0": [],
+            "fused_lut1_OUT0": [],
+            "fused_multiply1_OUT0": [],
+            "fused_multiply_round_clip_cast_4_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": [],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": [],
+            "fused_image_resize2d2_OUT0": [],
+            "fused_multiply_round_right_shift_clip2_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": [],
+            "fused_multiply_4_OUT0": [],
+            "fused_lut2_OUT0": [],
+            "fused_multiply2_OUT0": [],
+            "fused_multiply_round_clip_cast_3_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": [],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": [],
+            "fused_image_resize2d3_OUT0": [],
+            "fused_multiply_round_right_shift_clip3_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": [],
+            "fused_multiply_3_OUT0": [],
+            "fused_lut3_OUT0": [],
+            "fused_multiply3_OUT0": [],
+            "fused_multiply_round_clip_cast_2_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": [],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": [],
+            "fused_image_resize2d4_OUT0": [],
+            "fused_multiply_round_right_shift_clip4_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": [],
+            "fused_multiply_2_OUT0": [],
+            "fused_lut4_OUT0": [],
+            "fused_multiply4_OUT0": [],
+            "fused_multiply_round_clip_cast_1_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": [],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": [],
+            "fused_image_resize2d5_OUT0": [],
+            "fused_multiply_round_right_shift_clip5_OUT0": [],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": [],
+            "fused_multiply_1_OUT0": [],
+            "fused_lut5_OUT0": [],
+            "fused_multiply5_OUT0": [],
+            "fused_multiply_round_clip_cast_OUT0": [],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": [],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": [],
+            "fused_transpose_2_OUT0": [],
+            "fused_transpose_1_OUT0": [],
+            "fused_transpose_OUT0": []
+        },
+        "concat_bb_load": {},
+        "reshape_bb_load": {
+            "fused_reshape_1_OUT0": [
+                "fused_transpose_2_OUT0"
+            ],
+            "fused_reshape_OUT0": [
+                "fused_multiply_clip_round_cast_OUT0"
+            ]
+        },
+        "reshape_bb_load_valid": {
+            "fused_reshape_1_OUT0": [
+                "fused_transpose_2_OUT0"
+            ],
+            "fused_reshape_OUT0": [
+                "fused_multiply_clip_round_cast_OUT0"
+            ]
+        },
+        "batch_flatten_bb_load": {},
+        "batch_flatten_bb_load_valid": {}
+    },
+    "bb_driver_info": {
+        "bb_driver": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0",
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_multiply_6_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0"
+            ],
+            "fused_image_resize2d_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_OUT0": [
+                "fused_image_resize2d_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": [
+                "fused_multiply_round_right_shift_clip_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_lut_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0",
+                "p54"
+            ],
+            "fused_multiply_OUT0": [
+                "fused_multiply_6_OUT0",
+                "fused_lut_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_5_OUT0": [
+                "fused_multiply_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": [
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0",
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_multiply_5_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0"
+            ],
+            "fused_image_resize2d1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip1_OUT0": [
+                "fused_image_resize2d1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": [
+                "fused_multiply_round_right_shift_clip1_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_lut1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0",
+                "p105"
+            ],
+            "fused_multiply1_OUT0": [
+                "fused_multiply_5_OUT0",
+                "fused_lut1_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_4_OUT0": [
+                "fused_multiply1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": [
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0",
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_multiply_4_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0"
+            ],
+            "fused_image_resize2d2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip2_OUT0": [
+                "fused_image_resize2d2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": [
+                "fused_multiply_round_right_shift_clip2_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_lut2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0",
+                "p156"
+            ],
+            "fused_multiply2_OUT0": [
+                "fused_multiply_4_OUT0",
+                "fused_lut2_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_3_OUT0": [
+                "fused_multiply2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": [
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0",
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_multiply_3_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0"
+            ],
+            "fused_image_resize2d3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip3_OUT0": [
+                "fused_image_resize2d3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": [
+                "fused_multiply_round_right_shift_clip3_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_lut3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0",
+                "p207"
+            ],
+            "fused_multiply3_OUT0": [
+                "fused_multiply_3_OUT0",
+                "fused_lut3_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_2_OUT0": [
+                "fused_multiply3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": [
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0",
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_multiply_2_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0"
+            ],
+            "fused_image_resize2d4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip4_OUT0": [
+                "fused_image_resize2d4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": [
+                "fused_multiply_round_right_shift_clip4_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_lut4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0",
+                "p258"
+            ],
+            "fused_multiply4_OUT0": [
+                "fused_multiply_2_OUT0",
+                "fused_lut4_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_1_OUT0": [
+                "fused_multiply4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": [
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0",
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_multiply_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0"
+            ],
+            "fused_image_resize2d5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip5_OUT0": [
+                "fused_image_resize2d5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": [
+                "fused_multiply_round_right_shift_clip5_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_lut5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0",
+                "p309"
+            ],
+            "fused_multiply5_OUT0": [
+                "fused_multiply_1_OUT0",
+                "fused_lut5_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_OUT0": [
+                "fused_multiply5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": [
+                "fused_multiply_round_clip_cast_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0",
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_transpose_2_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0"
+            ],
+            "fused_transpose_1_OUT0": [
+                "fused_transpose_2_OUT0"
+            ],
+            "fused_transpose_OUT0": [
+                "fused_transpose_1_OUT0"
+            ],
+            "fused_multiply_clip_round_cast_OUT0": [
+                "fused_transpose_OUT0"
+            ]
+        },
+        "bb_driver_org": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0",
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_multiply_6_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0"
+            ],
+            "fused_image_resize2d_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_OUT0": [
+                "fused_image_resize2d_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": [
+                "fused_multiply_round_right_shift_clip_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_lut_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0",
+                "p54"
+            ],
+            "fused_multiply_OUT0": [
+                "fused_multiply_6_OUT0",
+                "fused_lut_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_5_OUT0": [
+                "fused_multiply_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": [
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0",
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_multiply_5_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0"
+            ],
+            "fused_image_resize2d1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip1_OUT0": [
+                "fused_image_resize2d1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": [
+                "fused_multiply_round_right_shift_clip1_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_lut1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0",
+                "p105"
+            ],
+            "fused_multiply1_OUT0": [
+                "fused_multiply_5_OUT0",
+                "fused_lut1_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_4_OUT0": [
+                "fused_multiply1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": [
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0",
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_multiply_4_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0"
+            ],
+            "fused_image_resize2d2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip2_OUT0": [
+                "fused_image_resize2d2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": [
+                "fused_multiply_round_right_shift_clip2_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_lut2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0",
+                "p156"
+            ],
+            "fused_multiply2_OUT0": [
+                "fused_multiply_4_OUT0",
+                "fused_lut2_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_3_OUT0": [
+                "fused_multiply2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": [
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0",
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_multiply_3_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0"
+            ],
+            "fused_image_resize2d3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip3_OUT0": [
+                "fused_image_resize2d3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": [
+                "fused_multiply_round_right_shift_clip3_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_lut3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0",
+                "p207"
+            ],
+            "fused_multiply3_OUT0": [
+                "fused_multiply_3_OUT0",
+                "fused_lut3_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_2_OUT0": [
+                "fused_multiply3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": [
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0",
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_multiply_2_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0"
+            ],
+            "fused_image_resize2d4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip4_OUT0": [
+                "fused_image_resize2d4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": [
+                "fused_multiply_round_right_shift_clip4_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_lut4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0",
+                "p258"
+            ],
+            "fused_multiply4_OUT0": [
+                "fused_multiply_2_OUT0",
+                "fused_lut4_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_1_OUT0": [
+                "fused_multiply4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": [
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0",
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_multiply_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0"
+            ],
+            "fused_image_resize2d5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip5_OUT0": [
+                "fused_image_resize2d5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": [
+                "fused_multiply_round_right_shift_clip5_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_lut5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0",
+                "p309"
+            ],
+            "fused_multiply5_OUT0": [
+                "fused_multiply_1_OUT0",
+                "fused_lut5_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_OUT0": [
+                "fused_multiply5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": [
+                "fused_multiply_round_clip_cast_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0",
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_transpose_2_OUT0": [
+                "fused_reshape_1_OUT0"
+            ],
+            "fused_transpose_1_OUT0": [
+                "fused_transpose_2_OUT0"
+            ],
+            "fused_transpose_OUT0": [
+                "fused_transpose_1_OUT0"
+            ],
+            "fused_multiply_clip_round_cast_OUT0": [
+                "fused_reshape_OUT0"
+            ]
+        },
+        "concat_bb_driver": {},
+        "reshape_bb_driver": {
+            "fused_reshape_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0"
+            ],
+            "fused_reshape_OUT0": [
+                "fused_transpose_OUT0"
+            ]
+        },
+        "reshape_bb_driver_valid": {
+            "fused_reshape_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0"
+            ],
+            "fused_reshape_OUT0": [
+                "fused_transpose_OUT0"
+            ]
+        },
+        "batch_flatten_bb_driver": {},
+        "batch_flatten_bb_driver_valid": {},
+        "final_concat_bb": [],
+        "final_concat_bb_load": {},
+        "final_concat1_bb": [],
+        "final_concat_bb_driver": {},
+        "bb_driver_path": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0",
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_multiply_6_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0"
+            ],
+            "fused_image_resize2d_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_OUT0": [
+                "fused_image_resize2d_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": [
+                "fused_multiply_round_right_shift_clip_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0"
+            ],
+            "fused_lut_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0",
+                "p54"
+            ],
+            "fused_multiply_OUT0": [
+                "fused_multiply_6_OUT0",
+                "fused_lut_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_5_OUT0": [
+                "fused_multiply_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": [
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0",
+                "fused_multiply_round_clip_cast_5_OUT0"
+            ],
+            "fused_multiply_5_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0"
+            ],
+            "fused_image_resize2d1_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip1_OUT0": [
+                "fused_image_resize2d1_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": [
+                "fused_multiply_round_right_shift_clip1_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0"
+            ],
+            "fused_lut1_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0",
+                "p105"
+            ],
+            "fused_multiply1_OUT0": [
+                "fused_multiply_5_OUT0",
+                "fused_lut1_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_4_OUT0": [
+                "fused_multiply1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": [
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0",
+                "fused_multiply_round_clip_cast_4_OUT0"
+            ],
+            "fused_multiply_4_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0"
+            ],
+            "fused_image_resize2d2_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip2_OUT0": [
+                "fused_image_resize2d2_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": [
+                "fused_multiply_round_right_shift_clip2_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0"
+            ],
+            "fused_lut2_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0",
+                "p156"
+            ],
+            "fused_multiply2_OUT0": [
+                "fused_multiply_4_OUT0",
+                "fused_lut2_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_3_OUT0": [
+                "fused_multiply2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": [
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0",
+                "fused_multiply_round_clip_cast_3_OUT0"
+            ],
+            "fused_multiply_3_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0"
+            ],
+            "fused_image_resize2d3_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip3_OUT0": [
+                "fused_image_resize2d3_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": [
+                "fused_multiply_round_right_shift_clip3_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0"
+            ],
+            "fused_lut3_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0",
+                "p207"
+            ],
+            "fused_multiply3_OUT0": [
+                "fused_multiply_3_OUT0",
+                "fused_lut3_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_2_OUT0": [
+                "fused_multiply3_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": [
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0",
+                "fused_multiply_round_clip_cast_2_OUT0"
+            ],
+            "fused_multiply_2_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0"
+            ],
+            "fused_image_resize2d4_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip4_OUT0": [
+                "fused_image_resize2d4_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": [
+                "fused_multiply_round_right_shift_clip4_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0"
+            ],
+            "fused_lut4_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0",
+                "p258"
+            ],
+            "fused_multiply4_OUT0": [
+                "fused_multiply_2_OUT0",
+                "fused_lut4_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_1_OUT0": [
+                "fused_multiply4_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": [
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0",
+                "fused_multiply_round_clip_cast_1_OUT0"
+            ],
+            "fused_multiply_1_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": [
+                "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0"
+            ],
+            "fused_image_resize2d5_OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip5_OUT0": [
+                "fused_image_resize2d5_OUT0"
+            ],
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": [
+                "fused_multiply_round_right_shift_clip5_OUT0",
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0"
+            ],
+            "fused_lut5_OUT0": [
+                "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0",
+                "p309"
+            ],
+            "fused_multiply5_OUT0": [
+                "fused_multiply_1_OUT0",
+                "fused_lut5_OUT0"
+            ],
+            "fused_multiply_round_clip_cast_OUT0": [
+                "fused_multiply5_OUT0"
+            ],
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": [
+                "fused_multiply_round_clip_cast_OUT0"
+            ],
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": [
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0",
+                "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0"
+            ],
+            "fused_transpose_2_OUT0": [
+                "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0"
+            ],
+            "fused_transpose_1_OUT0": [
+                "fused_transpose_2_OUT0"
+            ],
+            "fused_transpose_OUT0": [
+                "fused_transpose_1_OUT0"
+            ],
+            "fused_multiply_clip_round_cast_OUT0": [
+                "fused_transpose_OUT0"
+            ]
+        },
+        "pass_through_en": false
+    },
+    "input_data_info": {
+        "input_data_offt": {
+            "input_OUT0": 0
+        },
+        "input_data_size": 38400
+    },
+    "bb_buf_info": {
+        "bb_valid": [
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272_",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_",
+            "fused_multiply_6",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1",
+            "fused_image_resize2d",
+            "fused_multiply_round_right_shift_clip",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_",
+            "fused_lut",
+            "fused_multiply",
+            "fused_multiply_round_clip_cast_5",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1",
+            "fused_multiply_5",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11",
+            "fused_image_resize2d1",
+            "fused_multiply_round_right_shift_clip1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1",
+            "fused_lut1",
+            "fused_multiply1",
+            "fused_multiply_round_clip_cast_4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2",
+            "fused_multiply_4",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12",
+            "fused_image_resize2d2",
+            "fused_multiply_round_right_shift_clip2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2",
+            "fused_lut2",
+            "fused_multiply2",
+            "fused_multiply_round_clip_cast_3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3",
+            "fused_multiply_3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13",
+            "fused_image_resize2d3",
+            "fused_multiply_round_right_shift_clip3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3",
+            "fused_lut3",
+            "fused_multiply3",
+            "fused_multiply_round_clip_cast_2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4",
+            "fused_multiply_2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14",
+            "fused_image_resize2d4",
+            "fused_multiply_round_right_shift_clip4",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4",
+            "fused_lut4",
+            "fused_multiply4",
+            "fused_multiply_round_clip_cast_1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5",
+            "fused_multiply_1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15",
+            "fused_image_resize2d5",
+            "fused_multiply_round_right_shift_clip5",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5",
+            "fused_lut5",
+            "fused_multiply5",
+            "fused_multiply_round_clip_cast",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_",
+            "fused_transpose_2",
+            "fused_transpose_1",
+            "fused_transpose",
+            "fused_multiply_clip_round_cast"
+        ],
+        "bb_out_num": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272_": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_": 1,
+            "fused_multiply_6": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip": 1,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1": 1,
+            "fused_image_resize2d": 1,
+            "fused_multiply_round_right_shift_clip": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_": 1,
+            "fused_lut": 1,
+            "fused_multiply": 1,
+            "fused_multiply_round_clip_cast_5": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1": 1,
+            "fused_multiply_5": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1": 1,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11": 1,
+            "fused_image_resize2d1": 1,
+            "fused_multiply_round_right_shift_clip1": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1": 1,
+            "fused_lut1": 1,
+            "fused_multiply1": 1,
+            "fused_multiply_round_clip_cast_4": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2": 1,
+            "fused_multiply_4": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2": 1,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12": 1,
+            "fused_image_resize2d2": 1,
+            "fused_multiply_round_right_shift_clip2": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2": 1,
+            "fused_lut2": 1,
+            "fused_multiply2": 1,
+            "fused_multiply_round_clip_cast_3": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3": 1,
+            "fused_multiply_3": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3": 1,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13": 1,
+            "fused_image_resize2d3": 1,
+            "fused_multiply_round_right_shift_clip3": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3": 1,
+            "fused_lut3": 1,
+            "fused_multiply3": 1,
+            "fused_multiply_round_clip_cast_2": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4": 1,
+            "fused_multiply_2": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4": 1,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14": 1,
+            "fused_image_resize2d4": 1,
+            "fused_multiply_round_right_shift_clip4": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4": 1,
+            "fused_lut4": 1,
+            "fused_multiply4": 1,
+            "fused_multiply_round_clip_cast_1": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5": 1,
+            "fused_multiply_1": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5": 1,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15": 1,
+            "fused_image_resize2d5": 1,
+            "fused_multiply_round_right_shift_clip5": 1,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5": 1,
+            "fused_lut5": 1,
+            "fused_multiply5": 1,
+            "fused_multiply_round_clip_cast": 1,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657_": 1,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646_": 1,
+            "fused_reshape_1": 1,
+            "fused_transpose_2": 1,
+            "fused_transpose_1": 1,
+            "fused_transpose": 1,
+            "fused_reshape": 1,
+            "fused_multiply_clip_round_cast": 1
+        },
+        "co_buf_bb": {
+            "co_buf0": [],
+            "co_buf1": [],
+            "co_buf2": [],
+            "co_buf3": [],
+            "co_buf4": []
+        },
+        "co_buf_offt": {
+            "co_buf0": 0,
+            "co_buf1": 0,
+            "co_buf2": 0,
+            "co_buf3": 0,
+            "co_buf4": 0
+        },
+        "co_buf_size_max": {
+            "co_buf0": 1843200,
+            "co_buf1": 3686400,
+            "co_buf2": 3686400,
+            "co_buf3": 3686400,
+            "co_buf4": 1843200
+        },
+        "bb_co_buf": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": "co_buf0",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": "co_buf2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": "co_buf1",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": "co_buf2",
+            "fused_multiply_6_OUT0": "co_buf1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": "co_buf3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": "co_buf2",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": "co_buf4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": "co_buf2",
+            "fused_image_resize2d_OUT0": "co_buf4",
+            "fused_multiply_round_right_shift_clip_OUT0": "co_buf2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": "co_buf4",
+            "fused_lut_OUT0": "co_buf2",
+            "fused_multiply_OUT0": "co_buf3",
+            "fused_multiply_round_clip_cast_5_OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": "co_buf2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": "co_buf3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": "co_buf2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": "co_buf3",
+            "fused_multiply_5_OUT0": "co_buf1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": "co_buf2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": "co_buf3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": "co_buf4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": "co_buf3",
+            "fused_image_resize2d1_OUT0": "co_buf4",
+            "fused_multiply_round_right_shift_clip1_OUT0": "co_buf3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": "co_buf4",
+            "fused_lut1_OUT0": "co_buf2",
+            "fused_multiply1_OUT0": "co_buf3",
+            "fused_multiply_round_clip_cast_4_OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": "co_buf2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": "co_buf3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": "co_buf2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": "co_buf3",
+            "fused_multiply_4_OUT0": "co_buf1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": "co_buf2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": "co_buf3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": "co_buf4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": "co_buf3",
+            "fused_image_resize2d2_OUT0": "co_buf4",
+            "fused_multiply_round_right_shift_clip2_OUT0": "co_buf3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": "co_buf4",
+            "fused_lut2_OUT0": "co_buf2",
+            "fused_multiply2_OUT0": "co_buf3",
+            "fused_multiply_round_clip_cast_3_OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": "co_buf2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": "co_buf3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": "co_buf2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": "co_buf3",
+            "fused_multiply_3_OUT0": "co_buf1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": "co_buf2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": "co_buf3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": "co_buf4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": "co_buf3",
+            "fused_image_resize2d3_OUT0": "co_buf4",
+            "fused_multiply_round_right_shift_clip3_OUT0": "co_buf3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": "co_buf4",
+            "fused_lut3_OUT0": "co_buf2",
+            "fused_multiply3_OUT0": "co_buf3",
+            "fused_multiply_round_clip_cast_2_OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": "co_buf2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": "co_buf3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": "co_buf2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": "co_buf3",
+            "fused_multiply_2_OUT0": "co_buf1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": "co_buf2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": "co_buf3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": "co_buf4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": "co_buf3",
+            "fused_image_resize2d4_OUT0": "co_buf4",
+            "fused_multiply_round_right_shift_clip4_OUT0": "co_buf3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": "co_buf4",
+            "fused_lut4_OUT0": "co_buf2",
+            "fused_multiply4_OUT0": "co_buf3",
+            "fused_multiply_round_clip_cast_1_OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": "co_buf2",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": "co_buf3",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": "co_buf2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": "co_buf3",
+            "fused_multiply_1_OUT0": "co_buf1",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": "co_buf2",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": "co_buf3",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": "co_buf4",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": "co_buf3",
+            "fused_image_resize2d5_OUT0": "co_buf4",
+            "fused_multiply_round_right_shift_clip5_OUT0": "co_buf3",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": "co_buf4",
+            "fused_lut5_OUT0": "co_buf2",
+            "fused_multiply5_OUT0": "co_buf3",
+            "fused_multiply_round_clip_cast_OUT0": "co_buf1",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": "co_buf2",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": "co_buf1",
+            "fused_transpose_2_OUT0": "co_buf0",
+            "fused_transpose_1_OUT0": "co_buf1",
+            "fused_transpose_OUT0": "co_buf0"
+        },
+        "bb_co_buf_offt": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": 0,
+            "fused_multiply_6_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": 0,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": 0,
+            "fused_image_resize2d_OUT0": 0,
+            "fused_multiply_round_right_shift_clip_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": 0,
+            "fused_lut_OUT0": 0,
+            "fused_multiply_OUT0": 0,
+            "fused_multiply_round_clip_cast_5_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": 0,
+            "fused_multiply_5_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": 0,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": 0,
+            "fused_image_resize2d1_OUT0": 0,
+            "fused_multiply_round_right_shift_clip1_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": 0,
+            "fused_lut1_OUT0": 0,
+            "fused_multiply1_OUT0": 0,
+            "fused_multiply_round_clip_cast_4_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": 0,
+            "fused_multiply_4_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": 0,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": 0,
+            "fused_image_resize2d2_OUT0": 0,
+            "fused_multiply_round_right_shift_clip2_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": 0,
+            "fused_lut2_OUT0": 0,
+            "fused_multiply2_OUT0": 0,
+            "fused_multiply_round_clip_cast_3_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": 0,
+            "fused_multiply_3_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": 0,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": 0,
+            "fused_image_resize2d3_OUT0": 0,
+            "fused_multiply_round_right_shift_clip3_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": 0,
+            "fused_lut3_OUT0": 0,
+            "fused_multiply3_OUT0": 0,
+            "fused_multiply_round_clip_cast_2_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": 0,
+            "fused_multiply_2_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": 0,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": 0,
+            "fused_image_resize2d4_OUT0": 0,
+            "fused_multiply_round_right_shift_clip4_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": 0,
+            "fused_lut4_OUT0": 0,
+            "fused_multiply4_OUT0": 0,
+            "fused_multiply_round_clip_cast_1_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": 0,
+            "fused_multiply_1_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": 0,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": 0,
+            "fused_image_resize2d5_OUT0": 0,
+            "fused_multiply_round_right_shift_clip5_OUT0": 0,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": 0,
+            "fused_lut5_OUT0": 0,
+            "fused_multiply5_OUT0": 0,
+            "fused_multiply_round_clip_cast_OUT0": 0,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": 0,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": 0,
+            "fused_transpose_2_OUT0": 0,
+            "fused_transpose_1_OUT0": 0,
+            "fused_transpose_OUT0": 0
+        },
+        "bb_co_buf_size": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": 1843200,
+            "fused_multiply_6_OUT0": 3686400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": 150416,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": 15200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": 15200,
+            "fused_image_resize2d_OUT0": 614400,
+            "fused_multiply_round_right_shift_clip_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": 1843200,
+            "fused_lut_OUT0": 3686400,
+            "fused_multiply_OUT0": 3686400,
+            "fused_multiply_round_clip_cast_5_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": 1843200,
+            "fused_multiply_5_OUT0": 3686400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": 150416,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": 15200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": 15200,
+            "fused_image_resize2d1_OUT0": 614400,
+            "fused_multiply_round_right_shift_clip1_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": 1843200,
+            "fused_lut1_OUT0": 3686400,
+            "fused_multiply1_OUT0": 3686400,
+            "fused_multiply_round_clip_cast_4_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": 1843200,
+            "fused_multiply_4_OUT0": 3686400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": 150416,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": 15200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": 15200,
+            "fused_image_resize2d2_OUT0": 614400,
+            "fused_multiply_round_right_shift_clip2_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": 1843200,
+            "fused_lut2_OUT0": 3686400,
+            "fused_multiply2_OUT0": 3686400,
+            "fused_multiply_round_clip_cast_3_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": 1843200,
+            "fused_multiply_3_OUT0": 3686400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": 150416,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": 15200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": 15200,
+            "fused_image_resize2d3_OUT0": 614400,
+            "fused_multiply_round_right_shift_clip3_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": 1843200,
+            "fused_lut3_OUT0": 3686400,
+            "fused_multiply3_OUT0": 3686400,
+            "fused_multiply_round_clip_cast_2_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": 1843200,
+            "fused_multiply_2_OUT0": 3686400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": 150416,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": 15200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": 15200,
+            "fused_image_resize2d4_OUT0": 614400,
+            "fused_multiply_round_right_shift_clip4_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": 1843200,
+            "fused_lut4_OUT0": 3686400,
+            "fused_multiply4_OUT0": 3686400,
+            "fused_multiply_round_clip_cast_1_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": 1843200,
+            "fused_multiply_1_OUT0": 3686400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": 150416,
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": 15200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": 15200,
+            "fused_image_resize2d5_OUT0": 614400,
+            "fused_multiply_round_right_shift_clip5_OUT0": 614400,
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": 1843200,
+            "fused_lut5_OUT0": 3686400,
+            "fused_multiply5_OUT0": 3686400,
+            "fused_multiply_round_clip_cast_OUT0": 1843200,
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": 1843200,
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": 614400,
+            "fused_transpose_2_OUT0": 614400,
+            "fused_transpose_1_OUT0": 614400,
+            "fused_transpose_OUT0": 614400
+        },
+        "output_buf_size": 614400,
+        "bb_out_buf_offt": {
+            "fused_multiply_clip_round_cast_OUT0": 0
+        },
+        "bb_out_buf_size": {
+            "fused_multiply_clip_round_cast_OUT0": 614400
+        },
+        "bb_buf_type": {
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582__OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_1_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015__OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820__OUT0": "co_buf",
+            "fused_multiply_6_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_1_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_OUT0": "co_buf",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__1_OUT0": "co_buf",
+            "fused_image_resize2d_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775__OUT0": "co_buf",
+            "fused_lut_OUT0": "co_buf",
+            "fused_multiply_OUT0": "co_buf",
+            "fused_multiply_round_clip_cast_5_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_2_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_3_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_1_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_1_OUT0": "co_buf",
+            "fused_multiply_5_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_11_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip1_OUT0": "co_buf",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip1_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__11_OUT0": "co_buf",
+            "fused_image_resize2d1_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip1_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_1_OUT0": "co_buf",
+            "fused_lut1_OUT0": "co_buf",
+            "fused_multiply1_OUT0": "co_buf",
+            "fused_multiply_round_clip_cast_4_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_4_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_5_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_2_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_2_OUT0": "co_buf",
+            "fused_multiply_4_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_12_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip2_OUT0": "co_buf",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip2_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__12_OUT0": "co_buf",
+            "fused_image_resize2d2_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip2_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_2_OUT0": "co_buf",
+            "fused_lut2_OUT0": "co_buf",
+            "fused_multiply2_OUT0": "co_buf",
+            "fused_multiply_round_clip_cast_3_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_6_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_7_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_3_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_3_OUT0": "co_buf",
+            "fused_multiply_3_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_13_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip3_OUT0": "co_buf",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip3_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__13_OUT0": "co_buf",
+            "fused_image_resize2d3_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip3_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_3_OUT0": "co_buf",
+            "fused_lut3_OUT0": "co_buf",
+            "fused_multiply3_OUT0": "co_buf",
+            "fused_multiply_round_clip_cast_2_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_8_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_9_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_4_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_4_OUT0": "co_buf",
+            "fused_multiply_2_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_14_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip4_OUT0": "co_buf",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip4_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__14_OUT0": "co_buf",
+            "fused_image_resize2d4_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip4_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_4_OUT0": "co_buf",
+            "fused_lut4_OUT0": "co_buf",
+            "fused_multiply4_OUT0": "co_buf",
+            "fused_multiply_round_clip_cast_1_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_10_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_1054851657176525582_11_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_65793021889159015_5_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_3283304145974047820_5_OUT0": "co_buf",
+            "fused_multiply_1_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_15_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip5_OUT0": "co_buf",
+            "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip5_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_6449230231440309272__15_OUT0": "co_buf",
+            "fused_image_resize2d5_OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip5_OUT0": "co_buf",
+            "fused_nn_conv2d_nn_bias_add_multiply_round_right_shift_clip_multiply_round_right_5781753291463665775_5_OUT0": "co_buf",
+            "fused_lut5_OUT0": "co_buf",
+            "fused_multiply5_OUT0": "co_buf",
+            "fused_multiply_round_clip_cast_OUT0": "co_buf",
+            "fused_nn_contrib_conv2d_winograd1d_without_weight_transform_nn_bias_add_multiply_5077980160178837657__OUT0": "co_buf",
+            "fused_multiply_round_right_shift_clip_add_multiply_round_right_shift_clip_nn_con_10881079051541393646__OUT0": "co_buf",
+            "fused_transpose_2_OUT0": "co_buf",
+            "fused_transpose_1_OUT0": "co_buf",
+            "fused_transpose_OUT0": "co_buf",
+            "fused_multiply_clip_round_cast_OUT0": "out_buf"
+        },
+        "bb_vcut_en": {},
+        "func_vu_en": {
+            "fused_reshape_1": false,
+            "fused_reshape": false
+        },
+        "bb_of_the_same_co_buf": {},
+        "bb_out_tensor_buf_offt": {
+            "fused_multiply_clip_round_cast_OUT0": 0
+        }
+    }
+}

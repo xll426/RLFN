@@ -1,0 +1,126 @@
+{
+  "golden_onnx": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/onnx_relay_first/rlfn_x4_qat_v2_qdq_relay_first.onnx",
+  "onnx_report": "",
+  "input": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_yint_nox255/outputs_exp03_block6_tail_island_300/nnp310/result/0_input_uint8_1x1x160x240.npy",
+  "input_shape": [
+    1,
+    1,
+    160,
+    240
+  ],
+  "params_json": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/make_relay/out_qat_params_leaky_keep/conv_params.json",
+  "params_npz": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/make_relay/out_qat_params_leaky_keep/conv_params.npz",
+  "scales": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/onnx_leaky_keep/rlfn_x4_qat_v2_quant_scales.json",
+  "clip_min": -127,
+  "backend_return_keys": [],
+  "backend_reference_vs_onnx": {
+    "num_outputs": 1,
+    "rows": [
+      {
+        "onnx_output": "output_uint8",
+        "reference_key": "output_uint8",
+        "shape_a": [
+          1,
+          1,
+          640,
+          960
+        ],
+        "shape_b": [
+          1,
+          1,
+          640,
+          960
+        ],
+        "numel": 614400,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rmse": 0.0,
+        "p99_abs": 0.0,
+        "exact_rate": 1.0,
+        "round_exact_rate": 1.0,
+        "cosine_similarity": 1.0000000000000002,
+        "mismatch_percent": 0.0
+      }
+    ],
+    "worst_by_rmse": [
+      {
+        "onnx_output": "output_uint8",
+        "reference_key": "output_uint8",
+        "shape_a": [
+          1,
+          1,
+          640,
+          960
+        ],
+        "shape_b": [
+          1,
+          1,
+          640,
+          960
+        ],
+        "numel": 614400,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rmse": 0.0,
+        "p99_abs": 0.0,
+        "exact_rate": 1.0,
+        "round_exact_rate": 1.0,
+        "cosine_similarity": 1.0000000000000002,
+        "mismatch_percent": 0.0
+      }
+    ]
+  },
+  "qat_pytorch_vs_relay_first": {
+    "output_float_minus_golden_uint8_float": {
+      "shape_a": [
+        1,
+        1,
+        640,
+        960
+      ],
+      "shape_b": [
+        1,
+        1,
+        640,
+        960
+      ],
+      "numel": 614400,
+      "max_abs": 5.0,
+      "mean_abs": 0.0019124349346384406,
+      "rmse": 0.07083716243505478,
+      "p99_abs": 0.0,
+      "exact_rate": 0.999228515625,
+      "round_exact_rate": 0.999228515625,
+      "cosine_similarity": 0.9999997835060308
+    },
+    "rounded_uint8_minus_golden_uint8": {
+      "shape_a": [
+        1,
+        1,
+        640,
+        960
+      ],
+      "shape_b": [
+        1,
+        1,
+        640,
+        960
+      ],
+      "numel": 614400,
+      "max_abs": 5.0,
+      "mean_abs": 0.0019124349346384406,
+      "rmse": 0.07083716243505478,
+      "p99_abs": 0.0,
+      "exact_rate": 0.999228515625,
+      "round_exact_rate": 0.999228515625,
+      "cosine_similarity": 0.9999997835060308,
+      "mismatch_percent": 0.0771484375
+    }
+  },
+  "qat_checkpoint": "/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_V2_Y_LEAKY_KEEP/best.pth",
+  "qat_meta": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/onnx_leaky_keep/rlfn_x4_qat_v2_export_meta.json",
+  "qat_backend_mode": {
+    "backend_qat": true,
+    "backend_output_uint8": true
+  }
+}

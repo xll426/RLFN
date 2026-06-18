@@ -1,0 +1,4 @@
+LIB_FUSED_NN_MAX_POOL2D_MULTIPLY_ROUND_RIGHT_SHIFT_CLIP_NN_MAX_POOL2D_CLIP_TOP_MAIN_LABLE :
+
+#include "nnp3xx_main.h"
+#include "fused_nn_max_pool2d_multiply_round_right_shift_clip_nn_max_pool2d_clip.asm"
