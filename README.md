@@ -3,6 +3,45 @@
 这个目录是新的干净 QAT 工作区，目标是把 PyTorch QAT、relay-first ONNX
 golden、Relay/backend 构建和评估指标放在一条固定流程里。
 
+## 版本维护
+
+GitHub 仓库：
+
+```text
+https://github.com/xll426/molchip_SRx4.git
+```
+
+当前本地分支：
+
+```text
+main
+```
+
+版本记录：
+
+| 版本 | 日期 | commit | 状态 | 重点 |
+|---|---|---|---|---|
+| v1 | 2026-06-18 | `8734f30 first commit` | 基线快照 | 上传当时的 relay-first QAT 工作区，包括训练脚本、导出脚本、Relay/backend replay、分析结果和 README。 |
+| v2 | 2026-06-18 | `dd70634 Fix ESA backend calibration scale collapse` | 当前推荐起点 | 修复 ESA backend-QAT 校准时 `block_1..block_6.esa.conv3.input_quant` 被 eps scale 压死的问题，并在 README 记录 QAT 低于 PTQ 的直接原因。 |
+
+当前建议以后按这个规则维护：
+
+```text
+1. 每次实验或代码修复都更新本表，写清版本、日期、commit、状态和重点。
+2. README 先记录问题现象、定位依据、修改点、验证命令，再提交代码。
+3. 训练结果不要只写“更好/更差”，要写使用的 checkpoint、数据、指标和命令。
+4. GitHub 上的 main 分支保持可复现实验状态；不确定的探索先放 analysis/ 或新分支。
+```
+
+当前 v2 还需要重新跑 calibration/训练验证。预期验证点是：
+
+```text
+block_1..block_6.esa.conv3.input_quant.amax
+```
+
+应该从错误的 `~1.9e-6` 回到真实 pool 对应的几到几十量级。如果这个量级没有恢复，
+先不要继续比较 QAT/PTQ 指标，要继续查校准链路。
+
 说明：
 
 ```text
