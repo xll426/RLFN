@@ -135,6 +135,72 @@ trainable uint8 output tail
 
 这个 forward 用整数语义，backward 仍走 fakequant/float surrogate，所以可以训练。
 
+## 当前问题记录：QAT 为什么会低于 PTQ
+
+这版实验里，QAT 结果低于之前纯 INT PTQ，并不优先解释为“feature loss 把
+网络学坏了”，也不是“QAT 理论上一定不如 PTQ”。目前定位到的直接问题是
+backend-aware calibration 把 ESA 的一组关键 activation scale 覆盖坏了：
+
+```text
+block_1..block_6.esa.conv3.input_quant
+```
+
+ESA backend 分支里，`conv2 -> maxpool -> conv3` 之间有一个特殊步骤：pool
+输出要先从 `conv2.output_quant.scale` requant 到
+`conv3.input_quant.scale`，再进入 `conv3`。问题是校准刚开始时 observer 会被
+reset，`conv3.input_quant.scale()` 还没有见过真实 pool 值，只剩 eps 量级。
+如果这时 backend forward 先拿这个 eps scale 做 requant，pool 会被压成接近
+0，随后 `conv3.input_quant` observer 也只能观察到接近 0。这样 scale 会被
+永久冻成 tiny scale。
+
+实测一张 valid crop 时，真实 ESA pool 范围和坏掉的 backend pool 范围差距是：
+
+```text
+block_1 real_pool_amax=24.176874  backend_pool_amax=0.000001907
+block_2 real_pool_amax=26.729053  backend_pool_amax=0.000001907
+block_4 real_pool_amax=62.758682  backend_pool_amax=0
+block_6 real_pool_amax=69.271523  backend_pool_amax=0.000003815
+```
+
+继续训练的 init checkpoint 中，这 6 个 observer 本来是正常的：
+
+```text
+block_1.esa.conv3.input_quant.amax = 20.05
+block_2.esa.conv3.input_quant.amax = 12.38
+block_3.esa.conv3.input_quant.amax = 7.22
+block_4.esa.conv3.input_quant.amax = 4.57
+block_5.esa.conv3.input_quant.amax = 5.56
+block_6.esa.conv3.input_quant.amax = 15.32
+```
+
+FT 重新 calibration 后变成 `~1.907e-6`，所以这是训练前校准顺序造成的 scale
+污染，不是训练 loss 慢慢把特征压坏。后果很直接：conv3 的 int32 bias 分母
+包含 input_scale，tiny input_scale 会把 bias_int32 放大到异常范围，已经看到
+`block_1_esa_conv3.bias_int32` 和 `block_6_esa_conv3.bias_int32` 触到
+`-2147483648`。
+
+本目录当前修复：
+
+```text
+1. backend-QAT 校准时，ESA pool 分支先把真实 pool range 交给
+   conv3.input_quant observer，不再用未观测的 conv3 scale 做 circular requant。
+2. TensorFakeQuant.reset_observer() 同时清理 runtime_q，避免旧 forward 的整数缓存
+   影响新一轮校准。
+3. train_rlfn_qat_v2.py 校准后会打印 block_i.esa.conv3.input_quant 的 amax/scale；
+   若 amax 小于 --min-esa-conv3-input-amax，默认 1e-3，直接报错停止训练。
+```
+
+另外几个 tiny scale 要分开看：
+
+```text
+conv_1.input_quant
+block_1..block_6.esa.mul.mask_quant
+```
+
+`conv_1.input_quant` 在 backend uint8-direct input 语义下不是同一类问题；
+`esa.mul.mask_quant` 默认关闭，mask 在当前 backend 语义里属于 fp16 sigmoid/mul
+island，也不能和 `esa.conv3.input_quant` 的 int32 bias 溢出问题混为一谈。
+
 ## Evaluate 指标
 
 训练 validate 除了 `Y_PSNR` 和 `teacher_l1`，还接入了：

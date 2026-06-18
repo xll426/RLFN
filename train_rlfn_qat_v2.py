@@ -225,6 +225,40 @@ def calibrate_activations(model: torch.nn.Module, loader: DataLoader, device: to
     refresh_weight_amax(model)
 
 
+def check_esa_conv3_input_ranges(scales: dict[str, dict[str, object]], *, min_amax: float) -> list[tuple[str, float, float]]:
+    """Return calibrated ESA conv3 input ranges and fail on collapsed observers."""
+
+    rows: list[tuple[str, float, float]] = []
+    bad: list[tuple[str, float, float]] = []
+    for name in sorted(scales):
+        if not name.endswith(".esa.conv3.input_quant"):
+            continue
+        entry = scales[name]
+        amax_values = entry.get("amax", [])
+        scale_values = entry.get("scale", [])
+        if not amax_values or not scale_values:
+            continue
+        amax = float(max(amax_values))
+        scale = float(max(scale_values))
+        rows.append((name, amax, scale))
+        if amax < min_amax:
+            bad.append((name, amax, scale))
+
+    if rows:
+        print("[Calib] ESA conv3 input ranges:")
+        for name, amax, scale in rows:
+            print(f"  {name}: amax={amax:.9g} scale={scale:.12g}")
+    if bad:
+        details = "\n".join(f"  {name}: amax={amax:.9g} scale={scale:.12g}" for name, amax, scale in bad)
+        raise RuntimeError(
+            "ESA conv3 input calibration collapsed below "
+            f"{min_amax:g}. This usually means backend-QAT pool requant used an "
+            "unobserved conv3.input_quant scale during calibration:\n"
+            f"{details}"
+        )
+    return rows
+
+
 def feature_distill_loss(student_features, teacher_features, names: list[str]) -> torch.Tensor:
     """Average MSE over selected feature names.
 
@@ -510,6 +544,12 @@ def parse_args():
     p.add_argument("--no-backend-output-uint8", dest="backend_output_uint8", action="store_false")
     p.add_argument("--calib-batches", type=int, default=64)
     p.add_argument("--calib-max-images", type=int, default=0)
+    p.add_argument(
+        "--min-esa-conv3-input-amax",
+        type=float,
+        default=1.0e-3,
+        help="Fail calibration if any block_i.esa.conv3.input_quant observer collapses below this amax.",
+    )
     p.add_argument("--val-every", type=int, default=1)
     p.add_argument("--save-every", type=int, default=5)
     p.add_argument("--val-max-images", type=int, default=20)
@@ -586,7 +626,9 @@ def main() -> None:
 
     print(f"[Calib] collecting activation ranges for {args.calib_batches} batches")
     calibrate_activations(student, calib_loader, device, args.calib_batches)
-    (args.save_dir / "calibrated_quant_scales.json").write_text(json.dumps(export_quantizer_scales(student), indent=2), encoding="utf-8")
+    calibrated_scales = export_quantizer_scales(student)
+    check_esa_conv3_input_ranges(calibrated_scales, min_amax=args.min_esa_conv3_input_amax)
+    (args.save_dir / "calibrated_quant_scales.json").write_text(json.dumps(calibrated_scales, indent=2), encoding="utf-8")
 
     # Loss stack:
     #   task_loss    : QAT output vs HR, preserves SR fidelity.

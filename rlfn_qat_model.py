@@ -84,6 +84,13 @@ class ESAQAT(nn.Module):
         pool_surrogate = F.max_pool2d(c2, kernel_size=7, stride=3)
         pool = ste_replace(pool_surrogate, pool_exact)
 
+        if self.conv3.input_quant.observer_enabled:
+            # Calibration must let conv3.input_quant see the real pool range.
+            # Requanting through its just-reset eps scale would collapse the
+            # observer to ~0 and poison the later int32 bias scale.
+            self.conv3.input_quant.clear_runtime_q()
+            return pool
+
         conv3_scale = self.conv3.input_quant.scale()
         pool_q = quantize_s8_from_scale(pool, c2_scale, clip_min=self.backend_clip_min)
         req_q = requant_by_scale_torch(

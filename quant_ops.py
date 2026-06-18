@@ -179,6 +179,7 @@ class TensorFakeQuant(nn.Module):
 
     def reset_observer(self) -> None:
         self.amax.fill_(self.eps)
+        self.clear_runtime_q()
 
     def bind_scale_source(self, source: "TensorFakeQuant") -> None:
         object.__setattr__(self, "_scale_source_ref", weakref.ref(source))
@@ -192,6 +193,9 @@ class TensorFakeQuant(nn.Module):
 
     def set_runtime_q(self, q: torch.Tensor) -> None:
         object.__setattr__(self, "_runtime_q", q.detach())
+
+    def clear_runtime_q(self) -> None:
+        object.__setattr__(self, "_runtime_q", None)
 
     def runtime_q(self) -> torch.Tensor | None:
         q = getattr(self, "_runtime_q", None)
