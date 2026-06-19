@@ -1,0 +1,22 @@
+{
+  "mode": "relay_first_onnx",
+  "onnx": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx",
+  "input_source": "analysis/stage1_nobackend_normfeat_best_epoch10/fp_reference_kld300/0_input_uint8_1x1x160x240.npy",
+  "input_shape": [
+    1,
+    1,
+    160,
+    240
+  ],
+  "output_shape": [
+    1,
+    1,
+    640,
+    960
+  ],
+  "files": {
+    "npy": "analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/relay_first_sr_y.npy",
+    "bin": "analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/relay_first_sr_y.bin",
+    "png": "analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/relay_first_sr_y.png"
+  }
+}

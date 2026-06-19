@@ -1,0 +1,25 @@
+[
+  {
+    "name": "relay_first",
+    "reference_path": "analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/pth_backend_qat_sr_y.bin",
+    "candidate_path": "analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/relay_first_sr_y.bin",
+    "decision": "clean",
+    "quant_clean_score": 100.0,
+    "dirty_loss": 0.0,
+    "psnr_db": 99.0,
+    "snr_db": 99.0,
+    "rmse": 0.0,
+    "mae": 0.0,
+    "max_abs": 0.0,
+    "p95_abs": 0.0,
+    "p99_abs": 0.0,
+    "bad_abs_gt2_rate": 0.0,
+    "flat_std": 0.0,
+    "flat_bad_gt1_rate": 0.0,
+    "hfen_norm": 0.0,
+    "patch_rmse_p95": 0.0,
+    "global_ssim": 1.0,
+    "uint8_exact_rate": 1.0,
+    "uint8_within1_rate": 1.0
+  }
+]

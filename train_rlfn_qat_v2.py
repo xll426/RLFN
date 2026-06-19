@@ -63,14 +63,7 @@ from rlfn_x4.dataset import PairedX4Dataset  # noqa: E402
 from rlfn_x4.losses import build_loss  # noqa: E402
 from rlfn_x4.metrics import psnr_y, tensor_y_to_np  # noqa: E402
 from rlfn_x4.models import build_model, load_weights  # noqa: E402
-from evaluate_quant import QualityThresholds, evaluate_pair  # noqa: E402
-
-
-# Same engineering thresholds and patch layout as RLFNx4_yint_nox255/tools/evaluate_quant.py.
-# Keeping the constants here makes training validation numerically comparable
-# with the old systematic mixed-precision reports.
-QUALITY_THRESHOLDS = QualityThresholds()
-QUALITY_PATCH_SIZE = 32
+from evaluate_quant import global_ssim, sobel_magnitude  # noqa: E402
 
 
 def set_seed(seed: int) -> None:
@@ -259,8 +252,14 @@ def check_esa_conv3_input_ranges(scales: dict[str, dict[str, object]], *, min_am
     return rows
 
 
-def feature_distill_loss(student_features, teacher_features, names: list[str]) -> torch.Tensor:
-    """Average MSE over selected feature names.
+def feature_distill_loss(
+    student_features,
+    teacher_features,
+    names: list[str],
+    mode: str = "raw_mse",
+    norm_eps: float = 1.0,
+) -> torch.Tensor:
+    """Average feature imitation loss over selected feature names.
 
     The default list is intentionally not "all layers". It follows the previous
     mixed-precision analysis: conv_1 as source/skip anchor, block_1 as early
@@ -271,7 +270,19 @@ def feature_distill_loss(student_features, teacher_features, names: list[str]) -
     losses = []
     for name in names:
         if name in student_features and name in teacher_features:
-            losses.append(F.mse_loss(student_features[name], teacher_features[name]))
+            student_feature = student_features[name]
+            teacher_feature = teacher_features[name]
+            if mode == "raw_mse":
+                losses.append(F.mse_loss(student_feature, teacher_feature))
+            elif mode == "rms_norm_mse":
+                # Raw feature MSE can be hundreds of times larger than pixel
+                # losses on high-energy layers. Normalize by the teacher RMS so
+                # each selected layer contributes a relative error instead of an
+                # activation-scale-dependent penalty.
+                denom = teacher_feature.detach().pow(2).mean().sqrt().clamp_min(norm_eps)
+                losses.append(((student_feature - teacher_feature) / denom).pow(2).mean())
+            else:
+                raise ValueError(f"Unsupported feature loss mode: {mode}")
     if not losses:
         device = next(iter(student_features.values())).device
         return torch.zeros((), device=device)
@@ -284,40 +295,79 @@ def mean_metric(rows: list[dict[str, float]], key: str) -> float:
     return float(np.mean([float(row[key]) for row in rows]))
 
 
-def evaluate_quant_pair(reference: np.ndarray, quantized: np.ndarray, crop_border: int) -> dict[str, float]:
-    """Return numeric fields from tools/evaluate_quant.py for training validation.
+def crop_arrays(reference: np.ndarray, quantized: np.ndarray, crop_border: int) -> tuple[np.ndarray, np.ndarray]:
+    """Crop two NCHW/2D Y arrays to common shape and optional SR border.
 
-    `dirty_loss` is the composite artifact loss used by the earlier systematic
-    mixed-precision analysis; lower is better. `clean_score` is the same ranking
-    mapped to a readable 0..100 score; higher is better.
-
-    During training this wrapper normalizes the field names used by
-    evaluate_quant.py. The standalone evaluator keeps the original
-    `quant_clean_score` name, while the trainer uses `clean_score` so
-    `hr_clean_score` and `teacher_clean_score` read naturally in train_log.csv.
+    Validation compares tensors that can come from slightly different code
+    paths: HR image loading, FP32 teacher inference, and backend-QAT student
+    inference. Keeping the shape/crop normalization in one helper prevents
+    metric drift when a caller passes 2D image arrays instead of NCHW tensors.
     """
 
-    metrics = evaluate_pair(
-        reference,
-        quantized,
-        data_range=255.0,
-        crop_border=crop_border,
-        patch=QUALITY_PATCH_SIZE,
-        thresholds=QUALITY_THRESHOLDS,
-    )
+    ref = np.asarray(reference, dtype=np.float32)
+    q = np.asarray(quantized, dtype=np.float32)
+    if ref.ndim == 2:
+        ref = ref.reshape(1, 1, *ref.shape)
+    if q.ndim == 2:
+        q = q.reshape(1, 1, *q.shape)
+    slices = tuple(slice(0, min(ref.shape[i], q.shape[i])) for i in range(min(ref.ndim, q.ndim)))
+    ref = ref[slices]
+    q = q[slices]
+    if crop_border > 0 and ref.shape[-2] > 2 * crop_border and ref.shape[-1] > 2 * crop_border:
+        ref = ref[..., crop_border:-crop_border, crop_border:-crop_border]
+        q = q[..., crop_border:-crop_border, crop_border:-crop_border]
+    return ref.astype(np.float32), q.astype(np.float32)
+
+
+def evaluate_simple_pair(reference: np.ndarray, quantized: np.ndarray, crop_border: int) -> dict[str, float]:
+    """Return direct validation metrics without composite clean/dirty scoring.
+
+    Training should select checkpoints by interpretable metrics. Composite
+    clean_score/dirty_loss remains available in offline analysis scripts, but it
+    is deliberately not used during training.
+    """
+
+    ref, q = crop_arrays(reference, quantized, crop_border)
+    diff = q - ref
+    abs_diff = np.abs(diff)
+
+    # These are direct error measurements in pixel units. They are easier to
+    # reason about during training than the historical composite clean score:
+    # RMSE/PSNR show average error, p95/p99 expose tail artifacts, and bad-rate
+    # fields answer "how often does the output exceed a visible threshold?"
+    mse = float(np.mean(diff * diff))
+    rmse = float(np.sqrt(mse))
+    psnr = 99.0 if mse <= 1.0e-12 else float(20.0 * np.log10(255.0 / max(rmse, 1.0e-12)))
+
+    # Flat areas are where quantization noise is easiest to see. We reuse the
+    # same Sobel magnitude helper as the offline evaluator, but we log only the
+    # simple flat-region spread and bad-pixel rate instead of folding them into
+    # a weighted training score.
+    ref_grad = sobel_magnitude(ref)
+    flat_thr = float(np.percentile(ref_grad, 50.0))
+    flat_mask = ref_grad <= flat_thr
+    flat_diff = diff[flat_mask] if np.any(flat_mask) else diff.reshape(-1)
+
+    # Deployment ultimately writes uint8 Y. These rates show whether two outputs
+    # would be identical, or at least visually indistinguishable within 1 LSB,
+    # after the same round/clip step used by relay-first.
+    u8_ref = np.clip(np.rint(ref), 0, 255).astype(np.int16)
+    u8_q = np.clip(np.rint(q), 0, 255).astype(np.int16)
+    u8_abs = np.abs(u8_q - u8_ref)
     return {
-        "dirty_loss": float(metrics["dirty_loss"]),
-        "clean_score": float(metrics["quant_clean_score"]),
-        "eval_psnr_db": float(metrics["psnr_db"]),
-        "rmse": float(metrics["rmse"]),
-        "p99_abs": float(metrics["p99_abs"]),
-        "bad_abs_gt2_rate": float(metrics["bad_abs_gt2_rate"]),
-        "flat_std": float(metrics["flat_std"]),
-        "flat_bad_gt1_rate": float(metrics["flat_bad_gt1_rate"]),
-        "hfen_norm": float(metrics["hfen_norm"]),
-        "patch_rmse_p95": float(metrics["patch_rmse_p95"]),
-        "global_ssim": float(metrics["global_ssim"]),
-        "uint8_exact_rate": float(metrics["uint8_exact_rate"]),
+        "eval_psnr_db": psnr,
+        "rmse": rmse,
+        "mae": float(np.mean(abs_diff)),
+        "max_abs": float(np.max(abs_diff)),
+        "p95_abs": float(np.percentile(abs_diff, 95.0)),
+        "p99_abs": float(np.percentile(abs_diff, 99.0)),
+        "bad_abs_gt2_rate": float(np.mean(abs_diff > 2.0)),
+        "bad_abs_gt4_rate": float(np.mean(abs_diff > 4.0)),
+        "flat_std": float(np.std(flat_diff)),
+        "flat_bad_gt1_rate": float(np.mean(np.abs(flat_diff) > 1.0)),
+        "global_ssim": float(global_ssim(ref, q, 255.0)),
+        "uint8_exact_rate": float(np.mean(u8_abs == 0)),
+        "uint8_within1_rate": float(np.mean(u8_abs <= 1)),
     }
 
 
@@ -361,13 +411,12 @@ def backend_reference_target(cache: dict[tuple[int, int, str], torch.nn.Module],
 
 @torch.no_grad()
 def validate(model: torch.nn.Module, teacher: torch.nn.Module, loader: DataLoader, device: torch.device, scale: int = 4) -> dict[str, float]:
-    """Validate both SR quality and quantization cleanliness.
+    """Validate SR quality and teacher drift with direct metrics.
 
     `hr_*` compares QAT output to HR and answers "is the SR result good?"
     `teacher_*` compares QAT output to the FP32 teacher and answers "how much
-    quant/backend degradation did QAT introduce?" For QAT model selection the
-    teacher clean score is usually the sharper signal, while HR PSNR/clean score
-    remain useful guardrails against overfitting to the teacher.
+    quant/backend degradation did QAT introduce?" Composite clean_score/dirty_loss
+    is intentionally kept out of training-time checkpoint selection.
     """
 
     model.eval()
@@ -390,53 +439,58 @@ def validate(model: torch.nn.Module, teacher: torch.nn.Module, loader: DataLoade
         # convention. Teacher comparison uses no crop because teacher_pred and
         # pred are produced by the same model topology and should align pixel by
         # pixel, including borders.
-        hr_quality.append(evaluate_quant_pair(hr_np, pred_np, crop_border=scale))
-        teacher_quality.append(evaluate_quant_pair(teacher_np, pred_np, crop_border=0))
+        hr_quality.append(evaluate_simple_pair(hr_np, pred_np, crop_border=scale))
+        teacher_quality.append(evaluate_simple_pair(teacher_np, pred_np, crop_border=0))
     model.train()
     return {
         "psnr_y": float(np.mean(psnr_scores)) if psnr_scores else 0.0,
         "teacher_l1": float(np.mean(teacher_l1_scores)) if teacher_l1_scores else 0.0,
-        "hr_dirty_loss": mean_metric(hr_quality, "dirty_loss"),
-        "hr_clean_score": mean_metric(hr_quality, "clean_score"),
         "hr_eval_psnr_db": mean_metric(hr_quality, "eval_psnr_db"),
         "hr_rmse": mean_metric(hr_quality, "rmse"),
+        "hr_mae": mean_metric(hr_quality, "mae"),
+        "hr_max_abs": mean_metric(hr_quality, "max_abs"),
+        "hr_p95_abs": mean_metric(hr_quality, "p95_abs"),
         "hr_p99_abs": mean_metric(hr_quality, "p99_abs"),
         "hr_bad_abs_gt2_rate": mean_metric(hr_quality, "bad_abs_gt2_rate"),
+        "hr_bad_abs_gt4_rate": mean_metric(hr_quality, "bad_abs_gt4_rate"),
         "hr_flat_std": mean_metric(hr_quality, "flat_std"),
         "hr_flat_bad_gt1_rate": mean_metric(hr_quality, "flat_bad_gt1_rate"),
-        "hr_hfen_norm": mean_metric(hr_quality, "hfen_norm"),
-        "hr_patch_rmse_p95": mean_metric(hr_quality, "patch_rmse_p95"),
         "hr_global_ssim": mean_metric(hr_quality, "global_ssim"),
         "hr_uint8_exact_rate": mean_metric(hr_quality, "uint8_exact_rate"),
-        "teacher_dirty_loss": mean_metric(teacher_quality, "dirty_loss"),
-        "teacher_clean_score": mean_metric(teacher_quality, "clean_score"),
+        "hr_uint8_within1_rate": mean_metric(hr_quality, "uint8_within1_rate"),
         "teacher_eval_psnr_db": mean_metric(teacher_quality, "eval_psnr_db"),
         "teacher_rmse": mean_metric(teacher_quality, "rmse"),
+        "teacher_mae": mean_metric(teacher_quality, "mae"),
+        "teacher_max_abs": mean_metric(teacher_quality, "max_abs"),
+        "teacher_p95_abs": mean_metric(teacher_quality, "p95_abs"),
         "teacher_p99_abs": mean_metric(teacher_quality, "p99_abs"),
         "teacher_bad_abs_gt2_rate": mean_metric(teacher_quality, "bad_abs_gt2_rate"),
+        "teacher_bad_abs_gt4_rate": mean_metric(teacher_quality, "bad_abs_gt4_rate"),
         "teacher_flat_std": mean_metric(teacher_quality, "flat_std"),
         "teacher_flat_bad_gt1_rate": mean_metric(teacher_quality, "flat_bad_gt1_rate"),
-        "teacher_hfen_norm": mean_metric(teacher_quality, "hfen_norm"),
-        "teacher_patch_rmse_p95": mean_metric(teacher_quality, "patch_rmse_p95"),
         "teacher_global_ssim": mean_metric(teacher_quality, "global_ssim"),
         "teacher_uint8_exact_rate": mean_metric(teacher_quality, "uint8_exact_rate"),
+        "teacher_uint8_within1_rate": mean_metric(teacher_quality, "uint8_within1_rate"),
     }
 
 
 def metric_higher_is_better(metric_name: str) -> bool:
     """Direction table for best.pth selection.
 
-    clean_score is a score and should be maximized. dirty_loss and teacher_l1
-    are losses and should be minimized. Keeping the direction explicit prevents
-    accidentally treating evaluate_quant.py's dirty_loss as a score.
+    Keep direction explicit so new validation metrics are not accidentally
+    treated as scores when they are errors.
     """
 
     return metric_name in {
         "psnr_y",
-        "hr_clean_score",
+        "hr_eval_psnr_db",
         "hr_global_ssim",
-        "teacher_clean_score",
+        "hr_uint8_exact_rate",
+        "hr_uint8_within1_rate",
+        "teacher_eval_psnr_db",
+        "teacher_global_ssim",
         "teacher_uint8_exact_rate",
+        "teacher_uint8_within1_rate",
     }
 
 
@@ -510,7 +564,31 @@ def parse_args():
     p.add_argument("--loss", choices=["l1", "mse"], default="l1")
     p.add_argument("--task-loss-weight", type=float, default=1.0)
     p.add_argument("--distill-loss-weight", type=float, default=1.0)
-    p.add_argument("--feature-loss-weight", type=float, default=0.1)
+    p.add_argument(
+        "--feature-loss-weight",
+        type=float,
+        default=0.1,
+        help=(
+            "Weight for intermediate feature imitation. The historical FT recipe uses 0.1; "
+            "set 0.0 for the v3-ablation-1 no-feature run to test whether this term dominates QAT adaptation."
+        ),
+    )
+    p.add_argument(
+        "--feature-loss-mode",
+        choices=["raw_mse", "rms_norm_mse"],
+        default="raw_mse",
+        help=(
+            "Feature imitation formulation. raw_mse preserves the historical recipe; "
+            "rms_norm_mse divides each selected layer by teacher RMS and is intended "
+            "for stage1 QAT quality recovery."
+        ),
+    )
+    p.add_argument(
+        "--feature-loss-norm-eps",
+        type=float,
+        default=1.0,
+        help="Minimum teacher RMS denominator used by --feature-loss-mode rms_norm_mse.",
+    )
     p.add_argument(
         "--feature-loss-names",
         default="conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler",
@@ -558,18 +636,28 @@ def parse_args():
         "--best-metric",
         choices=[
             "psnr_y",
-            "hr_dirty_loss",
-            "hr_clean_score",
+            "hr_eval_psnr_db",
+            "hr_rmse",
+            "hr_p99_abs",
+            "hr_bad_abs_gt2_rate",
+            "hr_flat_std",
             "hr_global_ssim",
-            "teacher_dirty_loss",
-            "teacher_clean_score",
+            "hr_uint8_exact_rate",
+            "hr_uint8_within1_rate",
             "teacher_l1",
+            "teacher_eval_psnr_db",
+            "teacher_rmse",
+            "teacher_p99_abs",
+            "teacher_bad_abs_gt2_rate",
+            "teacher_flat_std",
             "teacher_uint8_exact_rate",
+            "teacher_uint8_within1_rate",
         ],
         default="psnr_y",
         help=(
             "Validation metric used to select best.pth. "
-            "dirty_loss/teacher_l1 are minimized; psnr/clean_score/ssim/exact_rate are maximized."
+            "Error metrics and teacher_l1 are minimized; psnr/ssim/exact_rate/within1_rate are maximized. "
+            "Composite clean_score/dirty_loss is intentionally not used during training."
         ),
     )
     p.add_argument("--max-steps", type=int, default=0)
@@ -678,7 +766,13 @@ def main() -> None:
             distill_loss = distill_criterion(pred, teacher_pred)
             # Feature imitation constrains only the selected structural paths
             # from the old analysis instead of forcing all blocks to match.
-            feat_loss = feature_distill_loss(student_features, teacher_features, feature_names)
+            feat_loss = feature_distill_loss(
+                student_features,
+                teacher_features,
+                feature_names,
+                mode=args.feature_loss_mode,
+                norm_eps=args.feature_loss_norm_eps,
+            )
             backend_loss = torch.zeros((), device=device)
             if args.backend_distill_weight > 0.0:
                 # Backend replay is the relay-first uint8 reference. It is used
@@ -719,22 +813,24 @@ def main() -> None:
             print(
                 f"[Val] epoch={epoch:04d} Y_PSNR={val['psnr_y']:.4f} "
                 f"teacher_l1={val['teacher_l1']:.6f} "
-                f"hr_clean={val['hr_clean_score']:.4f} hr_dirty={val['hr_dirty_loss']:.6f} "
-                f"teacher_clean={val['teacher_clean_score']:.4f} teacher_dirty={val['teacher_dirty_loss']:.6f} "
+                f"hr_rmse={val['hr_rmse']:.4f} hr_p99={val['hr_p99_abs']:.4f} "
+                f"teacher_rmse={val['teacher_rmse']:.4f} teacher_p99={val['teacher_p99_abs']:.4f} "
                 f"best_metric={args.best_metric}:{float(val[args.best_metric]):.6f}"
             )
             metric_value = float(val[args.best_metric])
             # best.pth follows the requested metric direction. For example,
-            # teacher_clean_score is maximized, while teacher_dirty_loss is
-            # minimized. The full validation dictionary is saved with best.pth.
+            # PSNR/SSIM/exact-rate metrics are maximized, while RMSE/p99/L1
+            # metrics are minimized. The full validation dictionary is saved.
             if is_better_metric(metric_value, best, args.best_metric):
                 best = metric_value
                 save_checkpoint(args.save_dir / "best.pth", student, optimizer, epoch, iteration, best, args, val)
 
         denom = max(1, step)
-        # CSV logs include both the individual loss terms and the evaluate_quant
-        # summaries. This makes it possible to compare "trained better" and
-        # "became cleaner by deployment metrics" after a run finishes.
+        # CSV logs include individual loss terms and direct validation metrics.
+        # Composite clean_score/dirty_loss is intentionally excluded from
+        # training logs because it mixes several heuristics into one number.
+        # Use tools/compare_single_sr_outputs.py or evaluate_qat_checkpoint.py
+        # after training when that offline diagnostic is useful.
         append_csv(
             args.save_dir / "train_log.csv",
             {
@@ -747,30 +843,32 @@ def main() -> None:
                 "backend_loss": total["backend"] / denom,
                 "psnr_y": val["psnr_y"],
                 "teacher_l1": val["teacher_l1"],
-                "hr_dirty_loss": val.get("hr_dirty_loss", ""),
-                "hr_clean_score": val.get("hr_clean_score", ""),
                 "hr_eval_psnr_db": val.get("hr_eval_psnr_db", ""),
                 "hr_rmse": val.get("hr_rmse", ""),
+                "hr_mae": val.get("hr_mae", ""),
+                "hr_max_abs": val.get("hr_max_abs", ""),
+                "hr_p95_abs": val.get("hr_p95_abs", ""),
                 "hr_p99_abs": val.get("hr_p99_abs", ""),
                 "hr_bad_abs_gt2_rate": val.get("hr_bad_abs_gt2_rate", ""),
+                "hr_bad_abs_gt4_rate": val.get("hr_bad_abs_gt4_rate", ""),
                 "hr_flat_std": val.get("hr_flat_std", ""),
                 "hr_flat_bad_gt1_rate": val.get("hr_flat_bad_gt1_rate", ""),
-                "hr_hfen_norm": val.get("hr_hfen_norm", ""),
-                "hr_patch_rmse_p95": val.get("hr_patch_rmse_p95", ""),
                 "hr_global_ssim": val.get("hr_global_ssim", ""),
                 "hr_uint8_exact_rate": val.get("hr_uint8_exact_rate", ""),
-                "teacher_dirty_loss": val.get("teacher_dirty_loss", ""),
-                "teacher_clean_score": val.get("teacher_clean_score", ""),
+                "hr_uint8_within1_rate": val.get("hr_uint8_within1_rate", ""),
                 "teacher_eval_psnr_db": val.get("teacher_eval_psnr_db", ""),
                 "teacher_rmse": val.get("teacher_rmse", ""),
+                "teacher_mae": val.get("teacher_mae", ""),
+                "teacher_max_abs": val.get("teacher_max_abs", ""),
+                "teacher_p95_abs": val.get("teacher_p95_abs", ""),
                 "teacher_p99_abs": val.get("teacher_p99_abs", ""),
                 "teacher_bad_abs_gt2_rate": val.get("teacher_bad_abs_gt2_rate", ""),
+                "teacher_bad_abs_gt4_rate": val.get("teacher_bad_abs_gt4_rate", ""),
                 "teacher_flat_std": val.get("teacher_flat_std", ""),
                 "teacher_flat_bad_gt1_rate": val.get("teacher_flat_bad_gt1_rate", ""),
-                "teacher_hfen_norm": val.get("teacher_hfen_norm", ""),
-                "teacher_patch_rmse_p95": val.get("teacher_patch_rmse_p95", ""),
                 "teacher_global_ssim": val.get("teacher_global_ssim", ""),
                 "teacher_uint8_exact_rate": val.get("teacher_uint8_exact_rate", ""),
+                "teacher_uint8_within1_rate": val.get("teacher_uint8_within1_rate", ""),
                 "best_metric": args.best_metric,
                 "best_metric_value": best,
                 "seconds": time.time() - t0,

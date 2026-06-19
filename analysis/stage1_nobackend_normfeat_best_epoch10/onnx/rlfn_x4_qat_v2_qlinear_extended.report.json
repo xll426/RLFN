@@ -1,0 +1,40 @@
+{
+  "input": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qdq.onnx",
+  "output": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qlinear_extended.onnx",
+  "level": "extended",
+  "input_counts": {
+    "Add": 13,
+    "Cast": 386,
+    "Clip": 190,
+    "Concat": 12,
+    "Constant": 43,
+    "Conv": 57,
+    "DepthToSpace": 1,
+    "DequantizeLinear": 234,
+    "Gather": 10,
+    "Identity": 266,
+    "LeakyRelu": 18,
+    "MaxPool": 6,
+    "Mul": 6,
+    "QuantizeLinear": 234,
+    "Resize": 6,
+    "Shape": 16,
+    "Sigmoid": 6,
+    "Slice": 6,
+    "Unsqueeze": 12
+  },
+  "output_counts": {
+    "Add": 7,
+    "Conv": 26,
+    "DepthToSpace": 1,
+    "DequantizeLinear": 114,
+    "MaxPool": 6,
+    "Mul": 6,
+    "QLinearAdd": 6,
+    "QLinearConv": 31,
+    "QLinearLeakyRelu": 18,
+    "QuantizeLinear": 49,
+    "Resize": 6,
+    "Sigmoid": 6
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "format": "rlfn_x4_qdq_relay_first_rewrite.v1",
+  "source_qdq": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qdq.onnx",
+  "output_onnx": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx",
+  "input": {
+    "path": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_yint_nox255/outputs_exp03_block6_tail_island_300/nnp310/result/0_input_uint8_1x1x160x240.npy",
+    "shape": [
+      1,
+      1,
+      160,
+      240
+    ],
+    "dtype": "uint8"
+  },
+  "params_json": "analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.json",
+  "params_npz": "analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.npz",
+  "scales": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_quant_scales.json",
+  "clip_min": -127,
+  "boundary_rewrites": [
+    {
+      "name": "input_uint8_direct",
+      "rewrite": "Remove conv_1 input QDQ; conv_1 consumes uint8 input directly."
+    },
+    {
+      "name": "conv1_uint8_direct_ms",
+      "rewrite": "Use conv_1 uint8-direct bias/M/S generated with input scale 1.0."
+    },
+    {
+      "name": "integer_conv_ms",
+      "rewrite": "Replace float Conv + QDQ with int-domain Conv, int32 bias, fixed M/S requant, clip."
+    },
+    {
+      "name": "q11_leaky_keep_scale",
+      "rewrite": "Replace float LeakyRelu + QDQ with q>=0 ? q : round(q*102/2048), keep input scale."
+    },
+    {
+      "name": "relay_mid_scale_add",
+      "rewrite": "Requant add branches to max(lhs_scale,rhs_scale), clip, int add, post requant."
+    },
+    {
+      "name": "esa_pool_and_resize",
+      "rewrite": "Pool/resize int-domain q values; explicitly requant ESA pool output to conv3 input scale."
+    },
+    {
+      "name": "esa_fp16_sigmoid_mul",
+      "rewrite": "Run ESA sigmoid/mul island with fp16 rounding boundaries before output requant."
+    },
+    {
+      "name": "output_uint8_tail",
+      "rewrite": "Deployment output is round, clip [0,255], cast uint8."
+    }
+  ],
+  "validation": {
+    "relay_first_export": {
+      "path": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/relay_first_reference.onnx",
+      "exported": true,
+      "ort_ran": true,
+      "notes": [],
+      "output_names": [
+        "output_uint8"
+      ],
+      "debug_output_map": {},
+      "esa_fp16": true,
+      "onnx_checker": "ok",
+      "ort_output_shape": [
+        1,
+        1,
+        640,
+        960
+      ],
+      "ort_output_dtype": "uint8",
+      "ort_vs_backend_output_uint8": {
+        "max": 0.0,
+        "mean": 0.0,
+        "rmse": 0.0,
+        "p99": 0.0
+      },
+      "ort_uint8_mismatch_percent": 0.0
+    },
+    "final_onnx_vs_backend_replay_uint8": {
+      "mismatch_percent": 0.0,
+      "metrics": {
+        "max": 0.0,
+        "mean": 0.0,
+        "rmse": 0.0,
+        "p99": 0.0
+      }
+    },
+    "source_qdq_rounded_uint8_vs_relay_first_uint8": {
+      "mismatch_percent": 98.38102213541666,
+      "metrics": {
+        "max": 255.0,
+        "mean": 86.59661102294922,
+        "rmse": 107.54312896728516,
+        "p99": 235.0
+      }
+    },
+    "source_qdq_float_vs_backend_replay_float": {
+      "max": 269.6142578125,
+      "mean": 87.79834747314453,
+      "rmse": 108.56779479980469,
+      "p99": 237.2605438232422
+    }
+  }
+}

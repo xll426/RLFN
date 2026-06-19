@@ -23,6 +23,9 @@ main
 |---|---|---|---|---|
 | v1 | 2026-06-18 | `8734f30 first commit` | 基线快照 | 上传当时的 relay-first QAT 工作区，包括训练脚本、导出脚本、Relay/backend replay、分析结果和 README。 |
 | v2 | 2026-06-18 | `dd70634 Fix ESA backend calibration scale collapse` | 当前推荐起点 | 修复 ESA backend-QAT 校准时 `block_1..block_6.esa.conv3.input_quant` 被 eps scale 压死的问题，并在 README 记录 QAT 低于 PTQ 的直接原因。 |
+| v3-ablation-1 | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 已判定变差 | 保留 v2 其它训练设置，只把 feature imitation 关掉：`--feature-loss-weight 0.0`。epoch5 只有 `teacher_clean=34.3077`，明显低于 v2，所以完全关闭 feature 不是方向。 |
+| v4-small-feature | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 暂停 | 只把 raw feature MSE 权重从 `0.1` 降到 `0.02`，收益判断不够强，暂不作为主线。 |
+| stage1-nobackend-normfeat | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 已完成，质量未提升 | 保留 `--backend-qat` 部署 forward，但不再用静态旧 backend reference 做 loss；使用 HR + FP32 teacher output + RMS 归一化 feature imitation。best epoch10 已验证 PTH backend-QAT 与 relay-first 完全一致，但验证集质量低于 v2。 |
 
 当前建议以后按这个规则维护：
 
@@ -71,9 +74,305 @@ valid LR: /mnt/d/molchip_SR/datasets/DF2K_valid_LR_bicubic/X4
 /mnt/d/molchip_SR/repos/RLFN/model_zoo/rlfn_s_x4.pth
 ```
 
+## 端到端流程定义
+
+当前这套 QAT 不是“训练一个普通 fake-quant PyTorch，再直接相信普通
+QDQ ONNX”的流程。目标只有一个：
+
+```text
+训练得到的 PTH checkpoint，在 PyTorch backend-QAT 推理语义下，
+必须和 relay-first / 板端部署语义逐像素一致。
+```
+
+完整链路如下：
+
+```text
+1. QAT 训练
+   train_rlfn_qat_v2.py
+   -> best.pth / last.pth
+
+2. 从 PTH 导出普通 QDQ ONNX 中间产物
+   export_rlfn_qdq.py
+   -> rlfn_x4_qat_v2_qdq.onnx
+   -> rlfn_x4_qat_v2_quant_scales.json
+
+3. 解析 QDQ/QLinear 图中的量化权重、bias、scale、M/S requant 参数
+   optimize_qdq_to_qlinear.py
+   qat_mixed_param_parser.py
+   -> conv_params.json
+   -> conv_params.npz
+
+4. 用解析出的参数生成 relay-first 部署语义 ONNX
+   generate_relay_first_qdq_onnx.py
+   -> *_relay_first.onnx
+
+5. 验证数值一致性
+   tools/compare_pytorch_relay_first.py --backend-qat
+   -> PyTorch backend-QAT output_uint8 vs relay-first output_uint8
+```
+
+每一步的专业含义：
+
+| step | artifact | role | 是否作为最终推理参考 |
+|---|---|---|---|
+| QAT training | `best.pth` | 训练得到的真实模型权重和 fake-quant scale/buffer | 是，需要用 `--backend-qat` 语义推理 |
+| QDQ export | `rlfn_x4_qat_v2_qdq.onnx` | 中间载体，用来稳定导出 Conv 权重、Q/DQ scale、zero point 和图结构 | 否 |
+| scale export | `rlfn_x4_qat_v2_quant_scales.json` | 显式保存各 fake quantizer 的 scale/amax，供 parser 和 relay-first 生成使用 | 否，属于参数源 |
+| QLinear optimized ONNX | `rlfn_x4_qat_v2_qlinear_extended.onnx` | 辅助 ORT 折叠部分 QDQ pattern，方便 parser 标记 `QLinearConv` | 否 |
+| parser output | `conv_params.json/.npz` | 板端/Relay 真正需要的 int8 weight、int32 bias、requant multiplier/shift、Winograd 参数 | 是，作为 relay/backend 参数源 |
+| relay-first ONNX | `*_relay_first.onnx` | 按板端语义重写后的可执行 golden，用标准 ONNX Runtime 复现部署整数路径 | 是 |
+| compare report | `pytorch_relay_first_backend_qat_compare.json` | 证明 PTH backend-QAT 与 relay-first 数值一致 | 是，作为一致性验收 |
+
+这里的 QDQ ONNX 只解决一个工程问题：PyTorch checkpoint 里有训练后的权重和
+fake-quant scale，但 Relay builder 需要明确的 int8 weight、int32 bias 和
+requant M/S 常量。普通 QDQ ONNX 是一个方便、可解析、可审计的中间格式，用来把
+这些信息导出来。它不是最终部署图，也不是质量评估基准。
+
+为什么普通 QDQ ONNX 不能作为最终参考：
+
+```text
+1. 普通 QDQ ONNX 表达的是标准 ONNX fake-quant/float 算子组合。
+2. 板端/Relay 路径有明确的整数语义：
+   - conv_1 直接消费 uint8 input
+   - Conv 使用 int-domain q/w + int32 bias + parser-compatible M/S requant
+   - LeakyReLU 使用 Q11 keep input scale
+   - Add 使用 Relay mid-scale branch requant
+   - ESA pool/resize 走整数 q 值，sigmoid/mul 是 fp16 island
+   - 输出 tail 是 round/clip/cast uint8
+3. 这些边界语义不是普通 QDQ ONNX 自然等价表达出来的。
+4. 所以 QDQ ONNX 与 relay-first 输出不同是预期现象，不代表 PTH 或 relay 错。
+```
+
+因此当前验收标准只看：
+
+```text
+PyTorch backend-QAT PTH output_uint8
+vs
+relay-first ONNX output_uint8
+
+要求：
+  rmse=0
+  max_abs=0
+  mismatch=0%
+```
+
+如果这一步不一致，才说明训练侧 backend-QAT forward、parser、relay-first 生成或
+scale/参数绑定存在问题。普通 QDQ ONNX 的输出不参与最终验收。
+
+以当前 `stage1_nobackend_normfeat` 为例：
+
+```text
+checkpoint:
+  /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_STAGE1_NOBACKEND_NORMFEAT/best.pth
+
+QDQ intermediate:
+  analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qdq.onnx
+
+parser params:
+  analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.json
+  analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.npz
+
+relay-first golden:
+  analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx
+
+verification:
+  backend replay vs relay-first ONNX: rmse=0, mismatch=0%
+  PyTorch backend-QAT vs relay-first ONNX: rmse=0, mismatch=0%
+```
+
+对应命令骨架：
+
+```bash
+python export_rlfn_qdq.py \
+  --checkpoint /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_STAGE1_NOBACKEND_NORMFEAT/best.pth \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --out-dir analysis/stage1_nobackend_normfeat_best_epoch10/onnx \
+  --height 160 \
+  --width 240 \
+  --int8-final-conv
+
+python optimize_qdq_to_qlinear.py \
+  --input analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qdq.onnx \
+  --output analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qlinear_extended.onnx \
+  --level extended \
+  --report analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qlinear_extended.report.json
+
+python make_relay/qat_mixed_param_parser.py \
+  --qdq analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qdq.onnx \
+  --qlinear analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qlinear_extended.onnx \
+  --scales analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_quant_scales.json \
+  --out-json analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.json \
+  --out-npz analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.npz
+
+python make_relay/generate_relay_first_qdq_onnx.py \
+  --source-qdq analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_qdq.onnx \
+  --params-json analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.json \
+  --params-npz analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.npz \
+  --scales analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_quant_scales.json \
+  --out-dir analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first \
+  --out-name rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx
+
+python tools/compare_pytorch_relay_first.py \
+  --onnx analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx \
+  --params-json analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.json \
+  --params-npz analysis/stage1_nobackend_normfeat_best_epoch10/params/conv_params.npz \
+  --scales analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_quant_scales.json \
+  --checkpoint /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_STAGE1_NOBACKEND_NORMFEAT/best.pth \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --meta analysis/stage1_nobackend_normfeat_best_epoch10/onnx/rlfn_x4_qat_v2_export_meta.json \
+  --backend-qat \
+  --out-json analysis/stage1_nobackend_normfeat_best_epoch10/pytorch_relay_first_backend_qat_compare.json
+```
+
+单图验证工具按职责拆开，便于定位：
+
+| script | role | typical output |
+|---|---|---|
+| `tools/export_qat_checkpoint_to_relay_first.sh` | 从 QAT checkpoint 一键导出 QDQ 中间产物、parser 参数和 relay-first ONNX | `onnx/`, `params/`, `onnx_relay_first/` |
+| `tools/infer_pytorch_backend_qat_one_image.py` | 用 PTH checkpoint 的 PyTorch backend-QAT 语义推理一张 LR Y 图 | `pth_backend_qat_sr_y.{npy,bin,png}` |
+| `tools/infer_relay_first_onnx_one_image.py` | 用 relay-first ONNX 推理同一张 LR Y 图 | `relay_first_sr_y.{npy,bin,png}` |
+| `tools/compare_single_sr_outputs.py` | 对一个或多个 SR 输出和 FP/reference SR 输出计算 clean score、dirty loss、PSNR、RMSE、p99 等指标 | `*.csv`, `*.json`, `*.md` |
+
+和旧 TyAssist FP 输出同源对比时，建议直接使用 TyAssist 保存的输入 NPY，而不是
+重新从 RGB 图转 Y。RGB 转 Y 与 TyAssist 自定义预处理可能有 1 LSB 以内差异；
+使用同一个 `0_input_uint8_1x1x160x240.npy` 可以避免输入差异污染结论。
+
+当前 stage1 的单图参考已复制到 QAT 目录。这里有两类参考：
+
+```text
+1. FP reference:
+   old TyTVM/FP 超分输出，用作 clean score 的 reference。
+
+2. mixed best target:
+   outputs_p09999_conv1_b1main_b3_6_tail_300 的 fixed 输出。
+   这是目前主观/指标最接近 FP 的混合量化结果，但板端约 0.1 FPS，速度不可接受。
+   它不是最终部署方案，而是 QAT/纯 INT8 路线需要逼近的质量标杆。
+```
+
+旧 KLD/FP 参考副本：
+
+```text
+analysis/stage1_nobackend_normfeat_best_epoch10/fp_reference_kld300/
+  0_input_uint8_1x1x160x240.npy
+  0_input_uint8_1x1x160x240.bin
+  tvm_float_out_0.npy
+  tvm_float_out_0.bin
+```
+
+当前 mixed best 质量标杆副本：
+
+```text
+analysis/stage1_nobackend_normfeat_best_epoch10/mixed_best_reference_p09999_conv1_b1main_b3_6_tail/
+  0_input_uint8_1x1x160x240.npy
+  0_input_uint8_1x1x160x240.bin
+  tvm_float_out_0.npy
+  tvm_float_out_0.bin
+  tvm_fixed_out_0.npy
+  tvm_fixed_out_0.bin
+```
+
+单图 PTH 推理：
+
+```bash
+python tools/infer_pytorch_backend_qat_one_image.py \
+  --checkpoint /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_STAGE1_NOBACKEND_NORMFEAT/best.pth \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --input-npy analysis/stage1_nobackend_normfeat_best_epoch10/fp_reference_kld300/0_input_uint8_1x1x160x240.npy \
+  --out-dir analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline \
+  --prefix pth_backend_qat \
+  --device cpu
+```
+
+单图 relay-first 推理：
+
+```bash
+python tools/infer_relay_first_onnx_one_image.py \
+  --onnx analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx \
+  --input-npy analysis/stage1_nobackend_normfeat_best_epoch10/fp_reference_kld300/0_input_uint8_1x1x160x240.npy \
+  --out-dir analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline \
+  --prefix relay_first
+```
+
+用 FP SR 输出作为 reference，同时放入 mixed best 和当前 QAT/relay-first，计算
+“谁更接近 FP”：
+
+```bash
+python tools/compare_single_sr_outputs.py \
+  --reference analysis/stage1_nobackend_normfeat_best_epoch10/mixed_best_reference_p09999_conv1_b1main_b3_6_tail/tvm_float_out_0.bin \
+  --candidate mixed_best=analysis/stage1_nobackend_normfeat_best_epoch10/mixed_best_reference_p09999_conv1_b1main_b3_6_tail/tvm_fixed_out_0.bin \
+  --candidate pth_backend_qat=analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/pth_backend_qat_sr_y.bin \
+  --candidate relay_first=analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/relay_first_sr_y.bin \
+  --shape 1,1,640,960 \
+  --out-dir analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline \
+  --prefix mixed_best_and_qat_vs_fp_reference
+```
+
+用 mixed best fixed 输出作为 reference，直接计算当前 QAT 离目标输出还有多远：
+
+```bash
+python tools/compare_single_sr_outputs.py \
+  --reference analysis/stage1_nobackend_normfeat_best_epoch10/mixed_best_reference_p09999_conv1_b1main_b3_6_tail/tvm_fixed_out_0.bin \
+  --candidate pth_backend_qat=analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/pth_backend_qat_sr_y.bin \
+  --candidate relay_first=analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline/relay_first_sr_y.bin \
+  --shape 1,1,640,960 \
+  --out-dir analysis/stage1_nobackend_normfeat_best_epoch10/one_image_pipeline \
+  --prefix qat_vs_mixed_best_target
+```
+
+当前单图结论：
+
+```text
+mixed best vs FP reference:
+  decision=clean
+  clean_score=90.8193
+  dirty_loss=0.385195
+  psnr=49.5180
+  rmse=0.852391
+  p99=3
+
+PTH backend-QAT / relay-first vs FP reference:
+  decision=dirty
+  clean_score=51.5281
+  dirty_loss=2.652169
+  psnr=33.0912
+  rmse=5.649140
+  p99=28
+
+PTH backend-QAT vs relay-first:
+  clean_score=100
+  dirty_loss=0
+  psnr=99
+  rmse=0
+  p99=0
+  uint8_exact_rate=100%
+
+PTH backend-QAT / relay-first vs mixed best target:
+  clean_score=51.2547
+  dirty_loss=2.673451
+  psnr=33.1148
+  rmse=5.633806
+  p99=28
+```
+
+所以当前真正的问题是质量标杆差距：mixed best 已经很接近 FP，但太慢；当前
+QAT/relay-first 虽然语义完全一致，质量还远没有追上 mixed best。
+
+QAT 训练 ablation 的验证集结果单独记录在：
+
+```text
+analysis/stage1_nobackend_normfeat_best_epoch10/qat_ablation_validation_summary.md
+analysis/stage1_nobackend_normfeat_best_epoch10/qat_ablation_validation_summary.csv
+```
+
+这个表只记录 QAT checkpoint 的训练后验证集结果，不混入 PTQ pure INT 或
+mixed-best 编译产物。PTQ/mixed 只作为外部质量/速度参考。
+
 ## 当前 Golden
 
-部署数值先以 relay-first ONNX 为 golden：
+部署数值以 relay-first ONNX 为唯一 golden。普通 QDQ ONNX 只用于导出和解析参数，
+不作为部署推理参考。
+
+早期默认 golden 路径是：
 
 ```text
 onnx_relay_first/rlfn_x4_qat_v2_qdq_relay_first.onnx
@@ -97,15 +396,24 @@ relay-first ONNX vs backend reference:
   rmse=0
   mismatch=0.000000%
 
-default QAT PyTorch rounded uint8 vs relay-first ONNX:
+历史默认 QAT PyTorch rounded uint8 vs relay-first ONNX:
   rmse=5.9276052
   mismatch=65.241699%
 
---backend-qat PyTorch rounded uint8 vs relay-first ONNX:
+历史 --backend-qat PyTorch rounded uint8 vs relay-first ONNX:
   rmse=0.070837162
   p99=0
   max=5
   mismatch=0.077148%
+
+当前 stage1_nobackend_normfeat:
+  backend replay vs relay-first ONNX:
+    rmse=0
+    mismatch=0.000000%
+  PyTorch --backend-qat rounded uint8 vs relay-first ONNX:
+    rmse=0
+    max=0
+    mismatch=0.000000%
 ```
 
 验证命令：
@@ -138,6 +446,8 @@ loss =
 --task-loss-weight
 --distill-loss-weight
 --feature-loss-weight
+--feature-loss-mode
+--feature-loss-norm-eps
 --feature-loss-names
 --backend-distill-weight
 ```
@@ -240,63 +550,61 @@ block_1..block_6.esa.mul.mask_quant
 `esa.mul.mask_quant` 默认关闭，mask 在当前 backend 语义里属于 fp16 sigmoid/mul
 island，也不能和 `esa.conv3.input_quant` 的 int32 bias 溢出问题混为一谈。
 
-## Evaluate 指标
+## 数据读取记录
 
-训练 validate 除了 `Y_PSNR` 和 `teacher_l1`，还接入了：
+训练中偶发出现：
 
 ```text
-tools/evaluate_quant.py
+libpng error: bad adaptive filter value
 ```
 
-这就是旧目录里的：
+这个现象更像 WSL 通过 `/mnt/d` 并发读取 PNG 时 OpenCV/libpng 路径直接往
+stderr 打出的解码噪声。此前 FP32 训练没有稳定复现坏图，PIL 逐张检查也未
+发现明确损坏样本。当前处理：
 
 ```text
-/mnt/d/molchip_SR/repos/RLFN/RLFNx4_yint_nox255/tools/evaluate_quant.py
+1. `rlfn_x4_standard/rlfn_x4/io.py` 对 `.png` 训练数据优先使用 PIL 解码。
+2. OpenCV 仍作为 fallback 保留。
+3. `PairedX4Dataset` 最终读失败时会打印具体 lr/hr 路径，后续若真有坏图可定位。
 ```
 
-核心指标是同一个综合评价的两种表达：
+注意：已经启动的训练进程不会自动使用这个读图改动，需要重启训练才生效。
+
+## Validate 指标
+
+训练阶段不再使用 `clean_score/dirty_loss` 作为主指标，也不再写入新训练日志。
+这类综合分只保留在离线分析脚本里，用来做单图或结果复盘。
+
+每次 validation 会写入直接、可解释的指标：
 
 ```text
-dirty_loss         越低越好，用于排序和定位脏点。
-quant_clean_score 越高越好，0..100 综合评分，便于读数。
-```
-
-`evaluate_quant.py` 内部定义是：
-
-```text
-quant_clean_score = 100 * exp(-0.25 * dirty_loss)
-```
-
-所以它们排序单调一致，不是两个互相独立的目标。训练选 best 时，
-如果想沿用“综合评分”这个说法，用 `*_clean_score`；如果想和旧实验表格的
-dirty 排序一致，用 `*_dirty_loss`。
-
-每次 validation 会写入 `train_log.csv`：
-
-```text
-hr_dirty_loss
-hr_clean_score
 hr_eval_psnr_db
 hr_rmse
+hr_mae
+hr_max_abs
+hr_p95_abs
 hr_p99_abs
 hr_bad_abs_gt2_rate
+hr_bad_abs_gt4_rate
 hr_flat_std
 hr_flat_bad_gt1_rate
-hr_hfen_norm
-hr_patch_rmse_p95
 hr_global_ssim
-teacher_dirty_loss
-teacher_clean_score
+hr_uint8_exact_rate
+hr_uint8_within1_rate
+
 teacher_eval_psnr_db
 teacher_rmse
+teacher_mae
+teacher_max_abs
+teacher_p95_abs
 teacher_p99_abs
 teacher_bad_abs_gt2_rate
+teacher_bad_abs_gt4_rate
 teacher_flat_std
 teacher_flat_bad_gt1_rate
-teacher_hfen_norm
-teacher_patch_rmse_p95
 teacher_global_ssim
 teacher_uint8_exact_rate
+teacher_uint8_within1_rate
 ```
 
 含义：
@@ -309,24 +617,30 @@ teacher_* : QAT output vs FP32 teacher，用于看量化/后端语义退化。
 `best.pth` 的选择指标可配置：
 
 ```text
---best-metric psnr_y                   # 默认，越高越好
---best-metric hr_clean_score           # QAT vs HR 的 evaluate_quant 综合评分，越高越好
---best-metric hr_dirty_loss            # QAT vs HR 的综合 dirty loss，越低越好
---best-metric teacher_clean_score      # QAT vs FP32 teacher 的综合评分，越高越好
---best-metric teacher_dirty_loss       # QAT vs FP32 teacher 的综合 dirty loss，越低越好
---best-metric teacher_l1               # FP32 teacher imitation L1，越低越好
---best-metric teacher_uint8_exact_rate # 越高越好
+--best-metric psnr_y                     # 默认，QAT vs HR，越高越好
+--best-metric hr_eval_psnr_db            # QAT vs HR，越高越好
+--best-metric hr_rmse                    # QAT vs HR，越低越好
+--best-metric hr_p99_abs                 # QAT vs HR，越低越好
+--best-metric hr_uint8_exact_rate        # QAT vs HR round/clip 后完全相同的比例，越高越好
+--best-metric hr_uint8_within1_rate      # QAT vs HR round/clip 后 1 LSB 内的比例，越高越好
+--best-metric teacher_l1                 # QAT vs FP32 teacher，越低越好
+--best-metric teacher_rmse               # QAT vs FP32 teacher，越低越好
+--best-metric teacher_p99_abs            # QAT vs FP32 teacher，越低越好
+--best-metric teacher_uint8_exact_rate   # QAT vs FP32 teacher，越高越好
+--best-metric teacher_uint8_within1_rate # QAT vs FP32 teacher，越高越好
 ```
 
 推荐：
 
 ```text
-正式 QAT 优先用 --best-metric teacher_clean_score
-看最终 HR 质量时可对照 --best-metric hr_clean_score 或 psnr_y
-需要和旧实验表格按 dirty 排序对齐时用 teacher_dirty_loss / hr_dirty_loss
+正式 QAT 默认用 --best-metric psnr_y
+如果本轮目标是尽量贴近 FP32 teacher，用 --best-metric teacher_rmse
+如果关注尾部大误差，用 --best-metric teacher_p99_abs
+clean_score/dirty_loss 只在离线分析里看，不参与训练选 best
 ```
 
-独立评估：
+独立评估仍然可以使用 `evaluate_qat_checkpoint.py` 或
+`compare_single_sr_outputs.py` 输出 clean score 作为复盘参考：
 
 ```bash
 python tools/evaluate_qat_checkpoint.py \
@@ -365,7 +679,7 @@ python train_rlfn_qat_v2.py \
   --feature-loss-names conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler \
   --backend-distill-weight 0.25 \
   --backend-qat \
-  --best-metric teacher_clean_score
+  --best-metric teacher_rmse
 ```
 
 参数说明：
@@ -377,12 +691,16 @@ python train_rlfn_qat_v2.py \
 | `--task-loss-weight` | `1.0` | HR supervision，防止只贴 teacher 而偏离真实 HR。 |
 | `--distill-loss-weight` | `1.0` | 让 QAT 输出贴近 FP32 teacher，稳定 SR 纹理和亮度。 |
 | `--feature-loss-weight` | `0.1` | 中间 feature imitation，只作为约束，不压过像素 loss。 |
+| `--feature-loss-mode` | `raw_mse` | 默认保留旧配方；阶段1使用 `rms_norm_mse`，把每层 feature 误差除以 teacher RMS，避免高能量层用数值尺度主导训练。 |
+| `--feature-loss-norm-eps` | `1.0` | `rms_norm_mse` 的最小分母，防止低能量 feature 把相对误差放大到不合理。 |
 | `--feature-loss-names` | `conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler` | 来自旧系统实验结论：对齐 early source、block1、block3-6 propagation 和 tail input；不默认全层对齐。 |
 | `--backend-distill-weight` | `0.25` | 让 PyTorch backend-QAT forward 贴近 relay-first/backend uint8 target。正式从 FP32 起训先用较小权重，避免一开始被硬后端目标拉坏。 |
 | `--backend-qat` | 开启 | 使用 uint8-direct input、M/S conv、Q11 leaky、Relay add、ESA int/fp16 island、uint8 tail 语义。 |
-| `--best-metric` | `teacher_clean_score` | 使用 `evaluate_quant.py` 的综合评分选 best；越高越好，直接反映 QAT 相对 FP32 teacher 的量化退化。 |
+| `--best-metric` | `teacher_rmse` | 用直接 RMSE 选择更贴近 FP32 teacher 的 checkpoint；越低越好。不再用综合 clean score 选 best。 |
 
 如果要从已有 QAT checkpoint 继续：
+
+下面这条是原始 FT 配方，先保留不删，方便和 v2 结果对照：
 
 ```bash
 python train_rlfn_qat_v2.py \
@@ -401,12 +719,167 @@ python train_rlfn_qat_v2.py \
   --feature-loss-names conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler \
   --backend-distill-weight 1.0 \
   --backend-qat \
-  --best-metric teacher_clean_score
+  --best-metric teacher_rmse
 ```
 
 继续训练时 `--backend-distill-weight` 可以提高到 `1.0`，因为已有 QAT
 checkpoint 通常已经接近 relay-first/backend 语义，重点是继续压
 PyTorch backend-QAT 与 relay-first ONNX 的细小残差。
+
+### Ablation 1: 关闭 feature loss
+
+当前 v2 的 `feature_loss` 原值明显大于其它 loss，乘 `0.1` 后仍是总 loss
+主导项。这个 ablation 只改一件事：把 `--feature-loss-weight` 从 `0.1`
+改为 `0.0`，其它训练设置尽量保持和 v2 一致。这样可以判断 QAT 没追上 PTQ
+是不是因为中间 feature 对齐压住了 backend-QAT 自己适应整数语义。
+
+当前结论：不要继续这版。训练到 epoch5 时：
+
+```text
+epoch=5
+Y_PSNR=26.2053
+teacher_clean=34.3077
+teacher_dirty=4.329334
+```
+
+这是历史日志里的综合分记录，明显低于 v2 的 `teacher_clean ~= 40`。新训练不再
+用 clean score 选 best，但这个历史结果仍说明 feature 约束不能完全去掉，下一步
+应当保留 feature loss，但降低权重或改调度。
+
+```bash
+# v3-ablation-1: disable feature imitation, keep the old v2 recipe above.
+cd /mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first
+
+python train_rlfn_qat_v2.py \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --init /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_V2_Y_LEAKY_KEEP/best.pth \
+  --save-dir /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v3_no_feature \
+  --epochs 10 \
+  --batch-size 4 \
+  --num-workers 2 \
+  --hr-patch-size 640 \
+  --calib-batches 64 \
+  --lr 1e-5 \
+  --task-loss-weight 1.0 \
+  --distill-loss-weight 1.0 \
+  --feature-loss-weight 0.0 \
+  --feature-loss-names conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler \
+  --backend-distill-weight 1.0 \
+  --backend-qat \
+  --best-metric teacher_rmse
+```
+
+这条是已验证变差的 ablation 命令，保留作对照，不再作为当前待跑命令。训练产物：
+
+```text
+/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v3_no_feature/train_log.csv
+/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v3_no_feature/best.pth
+/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v3_no_feature/best.quant_scales.json
+```
+
+注意：
+
+```text
+1. 这里不要删除原始 `--feature-loss-weight 0.1` 配方；它是 v2 对照组。
+2. v3 训练完成后，仍按 relay-first ONNX 单图 tiled PSNR 和 PTQ baseline 比较。
+3. v3 已经没有明显回升，说明不能简单关闭 feature；下一步改为 feature loss 归一化。
+```
+
+### 暂停: 小权重 raw feature loss
+
+`v4-small-feature`：保留和 v2 相同的 feature 对齐点，但把
+`--feature-loss-weight` 从 `0.1` 降到 `0.02`。这样 feature loss 仍然提供
+中间层约束，但不会像 v2 那样在总 loss 中占主导。
+
+这条思路暂时不作为主线，因为它只调系数，没有解决 raw feature MSE 的尺度问题；
+如果某些层 feature 本身能量很高，哪怕权重降低，优化方向仍可能被少数层牵着走。
+保留命令作为对照，不优先跑。
+
+```bash
+# v4-small-feature: keep feature imitation, reduce its weight from 0.1 to 0.02.
+cd /mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first
+
+python train_rlfn_qat_v2.py \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --init /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_V2_Y_LEAKY_KEEP/best.pth \
+  --save-dir /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v4_feature002 \
+  --epochs 10 \
+  --batch-size 4 \
+  --num-workers 2 \
+  --hr-patch-size 640 \
+  --calib-batches 64 \
+  --lr 1e-5 \
+  --task-loss-weight 1.0 \
+  --distill-loss-weight 1.0 \
+  --feature-loss-weight 0.02 \
+  --feature-loss-names conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler \
+  --backend-distill-weight 1.0 \
+  --backend-qat \
+  --best-metric teacher_rmse
+```
+
+训练完成后优先检查：
+
+```text
+/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v4_feature002/train_log.csv
+/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v4_feature002/best.pth
+/mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v4_feature002/best.quant_scales.json
+```
+
+### Stage 1: 无 backend target + 归一化 feature
+
+当前主线不是“只去掉 `backend_loss`”。单独去掉 backend target 的收益有限，因为
+PyTorch backend-QAT、relay-first ONNX 和 backend replay 已经可以做到一致；真正要解决
+的是训练目标本身不要被旧 backend reference 或 raw feature MSE 的尺度牵偏。
+
+阶段1保持 `--backend-qat` 开启，让 student 仍然在部署量化 forward 下训练；但
+`--backend-distill-weight 0.0`，不再拟合旧的静态 backend 目标。监督项只保留：
+
+```text
+HR supervision
+FP32 teacher output imitation
+RMS-normalized selected feature imitation
+```
+
+训练脚本：
+
+```bash
+bash tools/train_stage1_nobackend_normfeat.sh
+```
+
+等价完整命令：
+
+```bash
+cd /mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first
+
+python train_rlfn_qat_v2.py \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --init /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_V2_Y_LEAKY_KEEP/best.pth \
+  --save-dir /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_STAGE1_NOBACKEND_NORMFEAT \
+  --epochs 10 \
+  --batch-size 4 \
+  --num-workers 2 \
+  --hr-patch-size 640 \
+  --calib-batches 64 \
+  --lr 1e-5 \
+  --task-loss-weight 1.0 \
+  --distill-loss-weight 1.0 \
+  --feature-loss-weight 1.0 \
+  --feature-loss-mode rms_norm_mse \
+  --feature-loss-norm-eps 1.0 \
+  --feature-loss-names conv_1,block_1,block_3,block_4,block_5,block_6,conv_2,pre_upsampler \
+  --backend-distill-weight 0.0 \
+  --backend-qat \
+  --best-metric teacher_rmse
+```
+
+阶段1判定标准：
+
+```text
+1. train_log.csv 里 `teacher_rmse / teacher_p99_abs` 应接近或优于 v2，不能像 v3 一样明显退化。
+2. relay-first ONNX 单图 tiled PSNR 至少要接近 PTQ baseline；如果仍落后 ~0.7 dB，说明瓶颈不只是 loss 权重，而在量化 fake/backend-QAT 语义或 scale 学习本身。
+3. best.quant_scales.json 里不能再出现大量 tiny scale；如果 tiny scale 仍存在，继续查 observer/calibration 或对应模块激活路径。
+```
 
 CPU smoke：
 
@@ -425,12 +898,15 @@ python train_rlfn_qat_v2.py \
   --val-lr-crop-size 16 \
   --backend-qat \
   --backend-distill-weight 1.0 \
-  --best-metric teacher_clean_score
+  --best-metric teacher_rmse
 ```
 
 ## Export 和 Relay
 
-导出 QDQ ONNX：
+导出 QDQ ONNX 中间产物：
+
+注意：这里的 QDQ ONNX 是参数载体，目的是让 parser 读取训练后的权重、Q/DQ
+scale、zero point 和 Conv 拓扑。它不是最终部署推理结果，也不参与最终质量验收。
 
 ```bash
 python export_rlfn_qdq.py \
@@ -440,25 +916,44 @@ python export_rlfn_qdq.py \
   --output-uint8
 ```
 
-解析 QDQ 参数给 Relay/backend：
+解析 QDQ/QLinear 参数给 Relay/backend：
 
 ```bash
+python optimize_qdq_to_qlinear.py \
+  --input onnx/rlfn_x4_qat_v2_qdq.onnx \
+  --output onnx/rlfn_x4_qat_v2_qlinear_extended.onnx \
+  --level extended \
+  --report onnx/rlfn_x4_qat_v2_qlinear_extended.report.json
+
 python make_relay/qat_mixed_param_parser.py \
   --qdq onnx/rlfn_x4_qat_v2_qdq.onnx \
+  --qlinear onnx/rlfn_x4_qat_v2_qlinear_extended.onnx \
   --scales onnx/rlfn_x4_qat_v2_quant_scales.json \
   --out-json make_relay/out_qat_params/conv_params.json \
   --out-npz make_relay/out_qat_params/conv_params.npz
 ```
 
-生成/验证 relay-first ONNX reference：
+生成/验证 relay-first ONNX reference。这个文件才是部署语义 golden：
 
 ```bash
-python make_relay/backend_spec_replay.py \
+python make_relay/generate_relay_first_qdq_onnx.py \
+  --source-qdq onnx/rlfn_x4_qat_v2_qdq.onnx \
   --params-json make_relay/out_qat_params/conv_params.json \
   --params-npz make_relay/out_qat_params/conv_params.npz \
   --scales onnx/rlfn_x4_qat_v2_quant_scales.json \
-  --out-dir analysis/backend_relay_first \
-  --onnx-debug-outputs
+  --out-dir onnx_relay_first \
+  --out-name rlfn_x4_qat_v2_qdq_relay_first.onnx
+```
+
+最终一致性验收只比较 PTH backend-QAT 和 relay-first：
+
+```bash
+python tools/compare_pytorch_relay_first.py \
+  --onnx onnx_relay_first/rlfn_x4_qat_v2_qdq_relay_first.onnx \
+  --params-json make_relay/out_qat_params/conv_params.json \
+  --params-npz make_relay/out_qat_params/conv_params.npz \
+  --scales onnx/rlfn_x4_qat_v2_quant_scales.json \
+  --backend-qat
 ```
 
 构建 TyTVM Relay/netbin 的脚本仍在：

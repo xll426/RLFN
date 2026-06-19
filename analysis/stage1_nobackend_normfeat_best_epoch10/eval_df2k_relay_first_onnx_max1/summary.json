@@ -1,0 +1,15 @@
+{
+  "onnx": "analysis/stage1_nobackend_normfeat_best_epoch10/onnx_relay_first/rlfn_x4_qat_stage1_nobackend_normfeat_best_epoch10_relay_first.onnx",
+  "lr_dir": "/mnt/d/molchip_SR/datasets/DF2K_valid_LR_bicubic/X4",
+  "hr_dir": "/mnt/d/molchip_SR/datasets/DF2K_valid_HR",
+  "num_images": 1,
+  "avg_psnr_y": 27.7486937474849,
+  "crop_border": 4,
+  "scale": 4,
+  "tile_h": 160,
+  "tile_w": 240,
+  "tile_overlap": 32,
+  "seconds": 12.004531860351562,
+  "per_image_metrics": "analysis/stage1_nobackend_normfeat_best_epoch10/eval_df2k_relay_first_onnx_max1/per_image_metrics.csv",
+  "note": "Relay-first ONNX fixed uint8 path; fixed 160x240 model is evaluated by overlap tiling."
+}
