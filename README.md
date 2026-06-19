@@ -34,6 +34,7 @@ main
 2. README 先记录问题现象、定位依据、修改点、验证命令，再提交代码。
 3. 训练结果不要只写“更好/更差”，要写使用的 checkpoint、数据、指标和命令。
 4. GitHub 上的 main 分支保持可复现实验状态；不确定的探索先放 analysis/ 或新分支。
+5. QAT 消融实验必须遵守 `docs/ablation_protocol.md`：只追加/标注实验记录，不乱删旧结果。
 ```
 
 当前 v2 还需要重新跑 calibration/训练验证。预期验证点是：
