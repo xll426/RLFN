@@ -3,6 +3,48 @@
 这个目录是新的干净 QAT 工作区，目标是把 PyTorch QAT、relay-first ONNX
 golden、Relay/backend 构建和评估指标放在一条固定流程里。
 
+## 当前可上传版本
+
+当前推荐入口是 `fixed_qat/`。这套实现已经完成 TyAssist pure-int8
+artifact 到 PyTorch fixed-QAT 再导回 Relay custom-op ONNX 的闭环：
+
+```text
+TyAssist quantized.onnx / quantized.json / scale_record.json
+-> PyTorch fixed-QAT replay/training
+-> exported Relay custom-op ONNX + quantized.json + scale_record.json
+```
+
+当前重构版最小闭环已在 2026-06-20 重新验证：
+
+```text
+默认 no-refresh:
+  python -m py_compile fixed_qat/*.py relay_fixed_qat.py
+  PyTorch fixed replay vs tvm_fixed_out_0.npy exact, mismatch=0/614400, max_abs=0, rmse=0
+  exported Relay custom-op ONNX replay vs tvm_fixed_out_0.npy exact, mismatch=0/614400, max_abs=0, rmse=0
+```
+
+下面这类结果只作为历史记录/迁移参考，不能直接当成当前重构版验收证据；需要用
+`fixed_qat/README.md` 里的命令重新跑：
+
+```text
+activation refresh all-observed:
+  conv groups = 57
+  add groups = 13
+  activation scale overrides = 107
+  PyTorch refreshed checkpoint vs exported Relay replay exact, mismatch=0
+  quantized.json b64 constants vs ONNX initializers mismatches=0/383
+```
+
+注意：`quantized.onnx` 是 TyAssist/Relay custom-op ONNX，不是 vanilla
+onnxruntime 图。普通 ORT 导出应作为单独目标，不要和这条 fixed-QAT 闭环混在一起。
+
+详细说明见：
+
+```text
+fixed_qat/README.md
+ptq_artifact_replay_handoff/alignment_debug_log.md
+```
+
 ## 版本维护
 
 GitHub 仓库：
@@ -11,10 +53,16 @@ GitHub 仓库：
 https://github.com/xll426/molchip_SRx4.git
 ```
 
-当前本地分支：
+默认分支：
 
 ```text
 main
+```
+
+当前更新分支：
+
+```text
+codex/fixed-relay-qat-loop
 ```
 
 版本记录：
@@ -26,6 +74,12 @@ main
 | v3-ablation-1 | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 已判定变差 | 保留 v2 其它训练设置，只把 feature imitation 关掉：`--feature-loss-weight 0.0`。epoch5 只有 `teacher_clean=34.3077`，明显低于 v2，所以完全关闭 feature 不是方向。 |
 | v4-small-feature | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 暂停 | 只把 raw feature MSE 权重从 `0.1` 降到 `0.02`，收益判断不够强，暂不作为主线。 |
 | stage1-nobackend-normfeat | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 已完成，质量未提升 | 保留 `--backend-qat` 部署 forward，但不再用静态旧 backend reference 做 loss；使用 HR + FP32 teacher output + RMS 归一化 feature imitation。best epoch10 已验证 PTH backend-QAT 与 relay-first 完全一致，但验证集质量低于 v2。 |
+| scaletune-qat-10e | 2026-06-19 | 待提交 | 已判定变差，drop | staged ScaleTune-QAT 10E：best epoch1 已低于 FT_v2，`psnr_y=26.136252`, `teacher_rmse=8.145147`；last epoch10 继续降到 `psnr_y=25.004605`, `teacher_rmse=10.205731`。PTH backend-QAT vs relay-first 仍 `rmse=0/mismatch=0%`，说明导出语义正确，训练 recipe 变差。 |
+| structural-int8-plan | 2026-06-19 | 待提交 | 计划，优先分析/探针 | mixed-best 只作为质量 oracle，不作为部署形态；板端目标仍是纯 INT8 约 5 FPS。下一步改为 INT8-friendly 结构重设计：tail 分组量化、INT8 residual adapter、ESA gate 重参数化、block3-6 轻量补偿。详细报告见 `refine/scale_tune_qat_research.md`。 |
+
+上表的旧 QAT/stage1 训练结果只做历史复盘和敏感层定位。当前主线是
+`fixed_qat/` 的重构闭环；是否可用必须以当前重构脚本重新跑出的 PyTorch vs Relay
+exactness 和真实 SR 验证集指标为准。
 
 当前建议以后按这个规则维护：
 
@@ -357,6 +411,168 @@ PTH backend-QAT / relay-first vs mixed best target:
 
 所以当前真正的问题是质量标杆差距：mixed best 已经很接近 FP，但太慢；当前
 QAT/relay-first 虽然语义完全一致，质量还远没有追上 mixed best。
+
+## 追 mixed-best 质量的纯 INT8 结构性策略
+
+约束先写清楚：
+
+```text
+mixed-best 约 0.1 FPS，不能作为部署方向。
+当前纯 INT8 约 5 FPS，结构性变化必须尽量留在 NPU/int8 fast path。
+mixed-best 只能作为质量 oracle / block 敏感性参考，不能作为候选实现。
+```
+
+staged ScaleTune-QAT 10E 已经证明当前 pure int8 recipe 不会自然拉回质量：
+
+| model | psnr_y | teacher_rmse | decision |
+|---|---:|---:|---|
+| FT_v2 baseline | 26.686774 | 7.018632 | keep as QAT baseline |
+| ScaleTune-QAT 10E best epoch1 | 26.136252 | 8.145147 | worse/drop |
+| ScaleTune-QAT 10E last epoch10 | 25.004605 | 10.205731 | worse/drop |
+
+所以后续重点不是“把 mixed 层缩小一点”，而是把 mixed-best 暴露出的敏感结构，
+转成 **纯 INT8 QAT 的训练重点和 INT8-friendly student 结构**。部署候选必须满足：
+
+```text
+1. Conv / Add / Requant / PixelShuffle 主体仍走 int8 fast path。
+2. 不新增大面积 fp16/VU conv。
+3. 新结构必须能导出 relay-first，并重新验证 PTH backend-QAT vs relay-first exactness。
+4. 速度目标接近当前纯 INT8，优先保 5 FPS 量级。
+```
+
+mixed-best 名字 `p09999_conv1_b1main_b3_6_tail_300` 的价值是定位敏感 block：
+
+```text
+conv1  : feature basis 入口敏感，量化误差会被后面所有 block 放大。
+b1main : early main branch 敏感，影响早期特征重组。
+b3_6   : 后半段 propagation path 敏感，错误更难被后续修正。
+tail   : PixelShuffle 前最终重建敏感，per-tensor scale 太粗会变成空间脏噪声。
+```
+
+建议的纯 INT8 结构实验：
+
+| ID | idea | change | why INT8-friendly | keep/drop |
+|---|---|---|---|---|
+| I0 | oracle diff | 不改模型，只比较 pure INT8 vs mixed-best/FP 输出和分区误差 | 只做分析 | 产出 flat/edge/texture 差异图和 p99 区域 |
+| I1 | phase-split tail | 把 `upsampler.0` 拆成 4 或 16 个 INT8 tail heads，各自独立 output scale，再 concat + PixelShuffle | 总 MAC 接近原 tail，避免 16 个 subpixel channel 共用一个粗 scale | first-image +0.2 dB 或 tail p99 明显下降 |
+| I2 | INT8 tail adapter | 在 `pre_upsampler` 后加轻量 1x1/3x3 INT8 residual adapter，再接原 tail | 用少量 INT8 MAC 补偿 tail 前分布 | 质量提升且 FPS 接近 5 |
+| I3 | add-scale adapter | 在 global add 后加 1x1 INT8 adapter 或 scale-align conv | 缓解 Add mid-scale 分支冲突 | teacher_rmse/p99 同时下降 |
+| I4 | late ESA INT8 adapter | 在 block5/6 `c5` 或 ESA output 后加小 INT8 adapter | 针对 late attention 误差，不走 fp16 conv | mixed-target p99 下降 |
+| I5 | block3-6 INT8 student | 对 block3-6 加轻量 INT8 compensation 或替换为量化友好 block | 用结构容量替代 mixed 精度 | 只有 I2/I4 有效后再做 |
+
+最优先的是 I1。当前 `upsampler.0.output_quant scale ~= 2.16`，PixelShuffle 前 16 个
+subpixel channel 共用 per-tensor output scale，任何一个相位/channel 的 outlier 都会把
+所有相位的量化步长变粗。phase-split tail 保持纯 INT8，但给不同 subpixel group 独立
+scale，是最像“结构性解决量化脏噪声”的方案。
+
+phase-split tail 结构草案：
+
+```python
+class PhaseSplitTail(nn.Module):
+    def __init__(self, in_channels: int, upscale: int = 4, groups: int = 4):
+        super().__init__()
+        assert upscale == 4
+        assert groups in (4, 16)
+        out_channels = upscale * upscale
+        assert out_channels % groups == 0
+        per_group = out_channels // groups
+        self.heads = nn.ModuleList(
+            [
+                nn.Conv2d(in_channels, per_group, 3, 1, 1)
+                for _ in range(groups)
+            ]
+        )
+        self.shuffle = nn.PixelShuffle(upscale)
+
+    def forward(self, x):
+        y = torch.cat([head(x) for head in self.heads], dim=1)
+        return self.shuffle(y)
+```
+
+QAT 版要点：
+
+```text
+1. 每个 tail head 是独立 QuantConv2d，因此每个 head 有自己的 output_quant scale。
+2. concat 后不重新 fake-quant；直接 PixelShuffle。
+3. Relay builder 需要支持多 head Conv + concatenate + depth_to_space。
+4. parser 可以继续解析 QDQ Conv，但 hand-written builder 需要加 tail variant。
+```
+
+训练建议：
+
+```bash
+python train_rlfn_qat_v2.py \
+  --teacher /mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth \
+  --init /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_FT_v2/best.pth \
+  --save-dir /mnt/d/molchip_SR/experiments/RLFN_X4_QAT_RELAY_FIRST_TAIL_PHASE4 \
+  --student-arch rlfn_x4_qat_tail_phase4 \
+  --epochs 10 \
+  --batch-size 4 \
+  --hr-patch-size 640 \
+  --calib-batches 64 \
+  --lr 2.0e-6 \
+  --task-loss-weight 1.0 \
+  --distill-loss-weight 1.0 \
+  --feature-loss-weight 0.05 \
+  --feature-loss-mode rms_norm_mse \
+  --feature-loss-names pre_upsampler,upsampler \
+  --backend-distill-weight 0.0 \
+  --backend-qat \
+  --best-metric teacher_rmse
+```
+
+`--student-arch` 是待实现接口，不是现有参数。实现时需要同步改：
+
+```text
+rlfn_qat_model.py          : 增加 tail phase-split QAT module
+train_rlfn_qat_v2.py       : 增加 --student-arch
+export_rlfn_qdq.py         : 根据 checkpoint args 选择 student arch
+qat_mixed_param_parser.py  : 解析新增 tail head Conv
+rlfn_x4_build_relay_qat.py : builder 支持 tail head concat + depth_to_space
+```
+
+I2/I3 的轻量 INT8 adapter 草案：
+
+```python
+class Int8ResidualAdapter(nn.Module):
+    def __init__(self, channels: int, hidden: int = 16):
+        super().__init__()
+        self.body = nn.Sequential(
+            nn.Conv2d(channels, hidden, 1, 1, 0),
+            nn.LeakyReLU(0.05, inplace=True),
+            nn.Conv2d(hidden, channels, 1, 1, 0),
+        )
+
+    def forward(self, x):
+        return x + self.body(x)
+```
+
+部署侧仍是 INT8 Conv + Leaky + Add。风险是新增 MAC 和 add scale，需要实际 profiling；
+但它比大面积 mixed/VU conv 更可能保住 5 FPS 量级。
+
+判定规则：
+
+```text
+I1 phase-split tail:
+  keep if first-image PSNR >= v2 + 0.20 dB or mixed-target p99 <= 22.
+  drop if gain < 0.10 dB; tail 不是主瓶颈。
+
+I2/I3 adapter:
+  keep if val20 teacher_rmse 和 teacher_p99_abs 同时下降，且 board FPS >= 4.5。
+  drop if只提升训练指标但 relay-first/board 输出没改善。
+
+I4 late ESA adapter:
+  keep if mixed-target p99 明显下降，且不引入 VU-heavy op。
+
+I5 block3-6 student:
+  只有 I1/I2/I4 至少一个有效才做；否则搜索空间太大。
+```
+
+完整纯 INT8 结构性分析报告记录在：
+
+```text
+refine/scale_tune_qat_research.md
+```
 
 QAT 训练 ablation 的验证集结果单独记录在：
 

@@ -1,0 +1,21 @@
+case,role,path,size_bytes,sha256,status,notes
+pure,quantized_onnx,artifacts/pure_int_percentile_0p9999/quantized.onnx,3334943,720476265f958fa348c72864c3eddcb9038a3e1f5a920bb6a3ec5f1648875f2c,required,TyAssist visual PTQ ONNX with custom ops
+pure,quantized_json,artifacts/pure_int_percentile_0p9999/quantized.json,1798738,,required,TyAssist quantized Relay/JSON artifact
+pure,frontend_onnx,artifacts/pure_int_percentile_0p9999/frontend.onnx,1868537,,required,pre-quant frontend model artifact
+pure,frontend_json,artifacts/pure_int_percentile_0p9999/frontend.json,2721620,,required,pre-quant frontend JSON artifact
+pure,scale_record,artifacts/pure_int_percentile_0p9999/scale_record.json,465803,53930defb7f08f745eb2e99b8dd0a801328b4489a3020d5493b44a048495e228,required,TyAssist per-node quantization scale record
+pure,input_uint8,artifacts/pure_int_percentile_0p9999/0_input_uint8_1x1x160x240.npy,38528,,required,exact input used by TyAssist fixed run
+pure,input_norm,artifacts/pure_int_percentile_0p9999/0_input_uint8_1x1x160x240_norm.npy,153728,,optional,float normalized input copy
+pure,tvm_fixed_output,artifacts/pure_int_percentile_0p9999/tvm_fixed_out_0.npy,614528,3ff18b12a04e22860ad5e192f3ffdceabe5b5481933d4c26f23a7cb62490474b,required,bit-exact final output target
+pure,tvm_float_output,artifacts/pure_int_percentile_0p9999/tvm_float_out_0.npy,614528,,reference,float output reference from TyAssist artifact
+pure,similarity,artifacts/pure_int_percentile_0p9999/similarity.txt,18,,reference,source similarity text
+mixed,quantized_onnx,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/quantized.onnx,1564221,e41fff94c67f1aaa5f17880317414e5ad0e3802215808a5399c0a837a68a3742,required,TyAssist mixed visual PTQ ONNX with custom ops and float islands
+mixed,quantized_json,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/quantized.json,1693416,,required,TyAssist mixed quantized Relay/JSON artifact
+mixed,frontend_onnx,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/frontend.onnx,1868537,,required,pre-quant frontend model artifact
+mixed,frontend_json,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/frontend.json,2721620,,required,pre-quant frontend JSON artifact
+mixed,scale_record,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/scale_record.json,102881,912d62ad0b63aad1cdf779c57d516407ea30fb34a90c8773e5353a91b06bee23,required,TyAssist mixed per-node quantization scale record
+mixed,input_uint8,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/0_input_uint8_1x1x160x240.npy,38528,,required,exact input used by TyAssist fixed run
+mixed,input_norm,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/0_input_uint8_1x1x160x240_norm.npy,153728,,optional,float normalized input copy
+mixed,tvm_fixed_output,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/tvm_fixed_out_0.npy,614528,2aab725c687dca1012d5e3ab899ca3fd7b2a51281c8d82badf9a13ab173432a6,required,bit-exact final output target
+mixed,tvm_float_output,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/tvm_float_out_0.npy,614528,,reference,float output reference from TyAssist artifact
+mixed,similarity,artifacts/mixed_p09999_conv1_b1main_b3_6_tail/similarity.txt,18,,reference,source similarity text
