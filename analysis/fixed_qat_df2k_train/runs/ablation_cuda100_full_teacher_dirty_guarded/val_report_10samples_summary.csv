@@ -1,0 +1,4 @@
+candidate,artifact_policy,checkpoint,num_samples,psnr_y,rmse,mae,teacher_rmse,teacher_p99_abs,teacher_mae,uint8_exact_rate,uint8_within1_rate,conclusion
+pure_ptq_initial,scale_aware,N/A,10,25.462702,13.595810,7.902349,3.281398,10.428711,2.397169,0.081140,0.228148,baseline
+qat100,scale_aware,analysis/fixed_qat_df2k_train/runs/ablation_cuda100_full_teacher_dirty_guarded/train/checkpoint.pth,10,25.461126,13.598277,7.904563,3.289009,10.462280,2.402854,0.081084,0.227839,worse_than_pure_initial
+mixed_ptq,frozen,N/A,10,25.701484,13.227141,7.301786,1.005538,3.463380,0.631972,0.121172,0.307465,external_ptq_reference_best

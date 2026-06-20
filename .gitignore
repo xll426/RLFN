@@ -9,7 +9,11 @@ ptq_artifact_replay_handoff/.venv/
 ptq_artifact_replay_handoff/.venv_ptq/
 ptq_artifact_replay_handoff/.tytvm_overlay/
 ptq_artifact_replay_handoff/.tytvm_py312_compat/
-ptq_artifact_replay_handoff/artifacts/
+ptq_artifact_replay_handoff/artifacts/*
+!ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/
+!ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/**
+!ptq_artifact_replay_handoff/artifacts/mixed_p09999_conv1_b1main_b3_6_tail/
+!ptq_artifact_replay_handoff/artifacts/mixed_p09999_conv1_b1main_b3_6_tail/**
 ptq_artifact_replay_handoff/replay_attempts/
 ptq_artifact_replay_handoff/run_debug_allow_mismatch/
 ptq_artifact_replay_handoff/run_strict/

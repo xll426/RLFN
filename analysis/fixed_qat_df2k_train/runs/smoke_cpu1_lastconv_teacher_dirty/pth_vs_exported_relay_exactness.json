@@ -1,0 +1,10 @@
+{
+  "pytorch": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_pytorch_fixed/pytorchquant_output_uint8_1x1x640x960.npy",
+  "relay_onnx": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_relay_onnx/relay_onnx_output_uint8_1x1x640x960.npy",
+  "exact": true,
+  "mismatch_count": 0,
+  "total_count": 614400,
+  "mismatch_rate": 0.0,
+  "max_abs": 0.0,
+  "rmse": 0.0
+}

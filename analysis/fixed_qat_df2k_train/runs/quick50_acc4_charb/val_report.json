@@ -1,0 +1,13 @@
+{
+  "artifact_dir": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999",
+  "checkpoint": "/mnt/d/molchip_SR/experiments/RLFN_X4_FIXED_QAT_DF2K/quick50_acc4_charb/train/checkpoint.pth",
+  "input_dir": "/mnt/d/molchip_SR/experiments/RLFN_X4_FIXED_QAT_DF2K/data_160x240/val_crop/input",
+  "mae": 4.376194661458333,
+  "max_abs": 110.0,
+  "num_values": 614400,
+  "psnr_y": 31.632083993065272,
+  "rmse": 6.682454044532717,
+  "target_dir": "/mnt/d/molchip_SR/experiments/RLFN_X4_FIXED_QAT_DF2K/data_160x240/val_crop/target",
+  "uint8_exact_rate": 0.0961181640625,
+  "uint8_within1_rate": 0.2802490234375
+}

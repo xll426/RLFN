@@ -1,0 +1,52 @@
+{
+  "accum_steps": 1,
+  "artifact_dir": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999",
+  "batch_size": 1,
+  "charbonnier_eps": 0.001,
+  "checkpoint": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first_pr1/analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/train/checkpoint.pth",
+  "dirty_target": "auto",
+  "distill_weight": 0.1,
+  "effective_batch_size": 1,
+  "first_backward_gradients": {
+    "finite": 9248,
+    "nonzero": 9248,
+    "total": 9248
+  },
+  "flat_weight": 0.02,
+  "hf_weight": 0.005,
+  "last_loss": 5.418769722804427,
+  "last_mse_loss": 53.20454406738281,
+  "last_rmse": 7.294144630432129,
+  "loss": "charbonnier",
+  "max_steps": 1,
+  "micro_steps": 1,
+  "mse_weight": 0.02,
+  "optimizer_steps": 1,
+  "p99_weight": 0.005,
+  "parameter_coupling": {
+    "activation_scale_override_count": 0,
+    "add_group_count": 13,
+    "conv_group_count": 57,
+    "note": "Master weights and per-channel weight scales are trainable. Export derives int8 weight, int32 bias, requant multiplier, requant shift, add branch/final requant constants, attention float scale constants, activation-scale metadata, and scale_record metadata as coupled groups.",
+    "policy": "scale_aware_coupled_conv_qat",
+    "train_bias": true,
+    "trainable_bias_fp_count": 57,
+    "trainable_weight_count": 57,
+    "trainable_weight_scale_count": 57
+  },
+  "selected_trainable_tensors": [
+    "tensor_836",
+    "tensor_838",
+    "tensor_836:weight_scale"
+  ],
+  "stopped_early": true,
+  "target_offset": 0.0,
+  "teacher_checkpoint": "/mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth",
+  "train_last_conv_groups": 1,
+  "trainable_parameter_report": {
+    "total_parameters": 595808,
+    "total_tensors": 171,
+    "trainable_parameters": 9248,
+    "trainable_tensors": 3
+  }
+}

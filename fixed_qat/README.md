@@ -3,6 +3,11 @@
 This directory is the clean, modular path for replaying and training the TyAssist
 pure-int8 fixed Relay graph in PyTorch.
 
+For the current model-QAT status, quality judgement, and next guarded ablation,
+read `../模型qat.md` first. This PR checkout now carries the pure/mixed TyAssist
+artifacts and the FP32 Y teacher checkpoint used by the default DF2K training
+script; dataset folders remain external.
+
 ## Validation Scope
 
 This is the refactored `fixed_qat` implementation. Older QAT, mixed-quant, and
@@ -92,7 +97,7 @@ custom Relay ops must be translated carefully, especially:
 All commands below should be run from the repository root:
 
 ```bash
-cd /home/xlx/RLFNx4_qat_relay_first
+cd /mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first_pr1
 ```
 
 ### 1. Baseline PyTorch Fixed Replay
@@ -147,6 +152,24 @@ ptq_artifact_replay_handoff/.venv_ptq/bin/python fixed_qat/train.py \
 Current `train.py` is intentionally minimal: it proves that the fixed Relay graph
 is trainable and exportable. For production SR quality training, extend the loss
 stack as described in "Recommended SR QAT Loss".
+
+CPU note: full fixed-Relay QAT over the 160x240 input / 640x960 output can
+exceed CPU memory during autograd. Use `--train-last-conv-groups 1` only for
+smoke/debug runs on CPU. This freezes all parameters except the last coupled
+conv weight, weight scale, and bias group, so it proves forward/backward,
+teacher/dirty losses, optimizer, checkpoint, and export mechanics without
+pretending to be full quality training. CUDA/full training should leave this at
+the default `0`.
+
+For formal QAT, use a CUDA-visible shell/environment and keep the train scope
+full:
+
+```bash
+DEVICE=cuda TRAIN_LAST_CONV_GROUPS=0 bash tools/train_fixed_qat_df2k.sh
+```
+
+Do not use the CPU last-conv-group fallback as a quality result. It is only a
+memory-safe smoke path for proving train/export mechanics.
 
 ### 3. Refresh Activation Scales
 

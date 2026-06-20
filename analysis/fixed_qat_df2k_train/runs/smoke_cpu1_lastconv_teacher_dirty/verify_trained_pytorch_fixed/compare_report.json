@@ -1,0 +1,49 @@
+{
+  "artifact_dir": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999",
+  "checkpoint": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/train/checkpoint.pth",
+  "features": [],
+  "input": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/0_input_uint8_1x1x160x240.npy",
+  "kind": "pytorch_fixed_qat",
+  "note": "Weights/scales/shifts are initialized from the TyAssist quantized ONNX from the same artifact as quantized.json.",
+  "output": {
+    "bin": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_pytorch_fixed/pytorchquant_output_uint8_1x1x640x960.bin",
+    "npy": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_pytorch_fixed/pytorchquant_output_uint8_1x1x640x960.npy",
+    "png": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_pytorch_fixed/pytorchquant_output_uint8_1x1x640x960.png"
+  },
+  "output_vs_fixed": {
+    "candidate_shape": [
+      1,
+      1,
+      640,
+      960
+    ],
+    "exact": false,
+    "max_abs": 3.0,
+    "mismatch_count": 107,
+    "mismatch_rate": 0.00017415364583333334,
+    "p99_abs": 0.0,
+    "reference_shape": [
+      1,
+      1,
+      640,
+      960
+    ],
+    "rmse": 0.029591401141007348,
+    "shape_match": true,
+    "total_count": 614400
+  },
+  "parameter_coupling": {
+    "activation_scale_override_count": 0,
+    "add_group_count": 13,
+    "conv_group_count": 57,
+    "note": "Master weights and per-channel weight scales are trainable. Export derives int8 weight, int32 bias, requant multiplier, requant shift, add branch/final requant constants, attention float scale constants, activation-scale metadata, and scale_record metadata as coupled groups.",
+    "policy": "scale_aware_coupled_conv_qat",
+    "train_bias": true,
+    "trainable_bias_fp_count": 57,
+    "trainable_weight_count": 57,
+    "trainable_weight_scale_count": 57
+  },
+  "reference": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/tvm_fixed_out_0.npy",
+  "source_quantized_json": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/quantized.json",
+  "source_quantized_onnx": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/quantized.onnx"
+}

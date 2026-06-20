@@ -1,0 +1,36 @@
+{
+  "artifact_dir": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999",
+  "features": [],
+  "input": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/0_input_uint8_1x1x160x240.npy",
+  "kind": "relay_onnx_fixed_replay",
+  "onnx": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/train/relay_quantized_from_pytorch.onnx",
+  "onnxruntime_note": "This Relay custom-op ONNX is not a vanilla onnxruntime graph.",
+  "output": {
+    "bin": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_relay_onnx/relay_onnx_output_uint8_1x1x640x960.bin",
+    "npy": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_relay_onnx/relay_onnx_output_uint8_1x1x640x960.npy",
+    "png": "analysis/fixed_qat_df2k_train/runs/smoke_cpu1_lastconv_teacher_dirty/verify_trained_relay_onnx/relay_onnx_output_uint8_1x1x640x960.png"
+  },
+  "output_vs_fixed": {
+    "candidate_shape": [
+      1,
+      1,
+      640,
+      960
+    ],
+    "exact": false,
+    "max_abs": 3.0,
+    "mismatch_count": 107,
+    "mismatch_rate": 0.00017415364583333334,
+    "p99_abs": 0.0,
+    "reference_shape": [
+      1,
+      1,
+      640,
+      960
+    ],
+    "rmse": 0.029591401141007348,
+    "shape_match": true,
+    "total_count": 614400
+  },
+  "reference": "/mnt/d/molchip_SR/repos/RLFN/RLFNx4_qat_relay_first/analysis/ptq_artifact_replay_handoff/artifacts/pure_int_percentile_0p9999/tvm_fixed_out_0.npy"
+}

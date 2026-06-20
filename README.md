@@ -41,6 +41,7 @@ onnxruntime 图。普通 ORT 导出应作为单独目标，不要和这条 fixed
 详细说明见：
 
 ```text
+模型qat.md
 fixed_qat/README.md
 ptq_artifact_replay_handoff/alignment_debug_log.md
 ```
@@ -76,6 +77,7 @@ codex/fixed-relay-qat-loop
 | stage1-nobackend-normfeat | 2026-06-18 | 本提交 `Document relay-first QAT stage1 workflow` | 已完成，质量未提升 | 保留 `--backend-qat` 部署 forward，但不再用静态旧 backend reference 做 loss；使用 HR + FP32 teacher output + RMS 归一化 feature imitation。best epoch10 已验证 PTH backend-QAT 与 relay-first 完全一致，但验证集质量低于 v2。 |
 | scaletune-qat-10e | 2026-06-19 | 待提交 | 已判定变差，drop | staged ScaleTune-QAT 10E：best epoch1 已低于 FT_v2，`psnr_y=26.136252`, `teacher_rmse=8.145147`；last epoch10 继续降到 `psnr_y=25.004605`, `teacher_rmse=10.205731`。PTH backend-QAT vs relay-first 仍 `rmse=0/mismatch=0%`，说明导出语义正确，训练 recipe 变差。 |
 | structural-int8-plan | 2026-06-19 | 待提交 | 计划，优先分析/探针 | mixed-best 只作为质量 oracle，不作为部署形态；板端目标仍是纯 INT8 约 5 FPS。下一步改为 INT8-friendly 结构重设计：tail 分组量化、INT8 residual adapter、ESA gate 重参数化、block3-6 轻量补偿。详细报告见 `refine/scale_tune_qat_research.md`。 |
+| fixed-qat-df2k-smoke | 2026-06-20 | 待提交 | CUDA full-scope smoke 已通过；guarded 100-step 已判定变差/drop | `fixed_qat/` DF2K 训练入口已搭好。CPU 上全量反传会被 kill(exit 137)，原因是完整 160x240 -> 640x960 fixed Relay 图的 autograd 内存，不是 `ACCUM_STEPS=4`。CPU-safe smoke 只训练最后 1 个 coupled conv group，仅用于无 CUDA 调试。沙箱外 base CUDA 已确认可用，`TRAIN_LAST_CONV_GROUPS=0` 的 full-scope 1-step teacher/dirty smoke 已跑通。`ablation_cuda100_full_teacher_dirty_guarded` 完成 100 CUDA optimizer steps 后，修正 `VAL_MAX_SAMPLES` 计数 bug 并重跑真实 10-sample val：QAT100 `psnr_y=25.461126/teacher_rmse=3.289009`，低于 pure initial `25.462702/3.281398`，且远低于 mixed frozen PTQ `25.701484/1.005538`；fixed-ref 单图 clean/dirty 也比 pure PTQ 略差。当前 teacher/dirty-loss recipe 不应继续完整 epoch。 |
 
 上表的旧 QAT/stage1 训练结果只做历史复盘和敏感层定位。当前主线是
 `fixed_qat/` 的重构闭环；是否可用必须以当前重构脚本重新跑出的 PyTorch vs Relay
@@ -119,7 +121,7 @@ valid LR: /mnt/d/molchip_SR/datasets/DF2K_valid_LR_bicubic/X4
 默认 FP32 teacher / 初始化权重：
 
 ```text
-/mnt/d/molchip_SR/experiments/RLFN_X4_STD_Y/best.pth
+checkpoints/RLFN_X4_STD_Y_best.pth
 ```
 
 这个权重来自 `rlfn_x4_standard` 的 x4 Y 模型训练结果。原始 RGB 预训练权重
