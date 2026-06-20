@@ -26,10 +26,11 @@ ptq_artifact_replay_handoff/artifacts/mixed_p09999_conv1_b1main_b3_6_tail/
 analysis/fixed_qat_df2k_train/runs/quick50_acc4_charb/
 ```
 
-Older ablation results from `../RLFNx4_qat_relay_first` remain useful for
-directional comparison, but they are not hard acceptance evidence for this
-checkout because the old self-built relay/replay path was not fully proven to
-match the original TyAssist PTQ relay path.
+Older ablation results from `../RLFNx4_qat_relay_first` are not acceptance
+evidence for this checkout because the old self-built relay/replay path was not
+fully proven to match the original TyAssist PTQ fixed relay path. Current
+decisions should use only the fixed-QAT replay, validation, and fixed-reference
+records in this directory.
 
 ## Default Data
 
